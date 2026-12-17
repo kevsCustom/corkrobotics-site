@@ -55,6 +55,8 @@
     <script src="/assets/js/design.js?v=20261024-cork-v1" defer></script>
     <link rel="stylesheet" href="/assets/css/identity.css?v=20261216" />
     <script src="/assets/js/product.js?v=20261216-film" defer></script>
+    <link rel="stylesheet" href="/assets/css/batch.css?v=20261216-motion" />
+    <script src="/assets/js/gallery-motion.js?v=20261216-motion" defer></script>
   </head>
   <body class="cinematic-page story-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -76,20 +78,33 @@
     </header>
     <main id="main" class="shell guide-main">
       <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">How it works</span></nav>
-      <section class="guide-hero" aria-labelledby="page-title">
-        <div><p class="eyebrow">How it works</p><h1 id="page-title">From file<br />to ink.</h1><p class="guide-intro">Choose a drawing on your phone. Cork V1 scans the surface and the app shows you where each line will go. You decide when to start.</p></div>
-        <figure class="guide-photo"><picture><source type="image/webp" srcset="/assets/img/corkbot/corkbot-dark-768.webp 768w, /assets/img/corkbot/corkbot-dark-1534.webp 1536w" sizes="(max-width: 760px) 100vw, 60vw" /><img src="/assets/img/corkbot/corkbot-dark-1534.webp" alt="Cork V1 with its pen arm extended over a work mat" width="1536" height="1024" fetchpriority="high" /></picture><figcaption>Cork V1 / Pen configuration</figcaption></figure>
+      <section class="guide-hero batch-hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h1 id="page-title">One logo,<br />six boxes.</h1>
+          <p class="guide-intro">Choose a logo on your phone. Check its placement on each lid, then start the drawing.</p>
+        </div>
+        <figure class="batch-demo" data-motion-feature>
+            <video id="reel-packaging" class="feeder-video" width="1152" height="864" muted playsinline preload="none"
+              poster="/assets/media/corkbot/packaging.webp" data-intro="/assets/media/corkbot/packaging-start.webp"
+              data-motion-src="/assets/media/corkbot/packaging.mp4" data-mobile-src="/assets/media/corkbot/packaging-mobile.mp4"
+              aria-label="Cork V1 draws a mountain logo on each of six kraft box lids, then lifts the pen to reveal all six."></video>
+            <figcaption>
+              <button class="feeder-toggle round-control" type="button" aria-controls="reel-packaging" hidden>
+                <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path data-motion-icon d="m8 5 11 7-11 7Z" /></svg>
+                <span data-motion-label>Play animation</span>
+              </button>
+              <a class="feeder-error" href="/assets/media/corkbot/packaging.mp4" hidden>Open animation</a>
+              <span>Simulated drawing · Time compressed</span>
+            </figcaption>
+          </figure>
       </section>
       <section class="guide-section guide-workflow" aria-labelledby="workflow-title">
-        <div class="workflow-story"><div class="guide-section-heading"><p class="eyebrow">A sample job</p><h2 id="workflow-title">One logo, six boxes.</h2></div>
-        <blockquote class="guide-request"><p>“Use my saved logo on the six boxes in front of Cork V1.”</p><cite>Example request</cite></blockquote></div>
+        <div class="guide-section-heading"><p class="eyebrow">From file to ink</p><h2 id="workflow-title">How the pen finds each box.</h2></div>
         <ol class="workflow-steps">
-          <li><span aria-hidden="true">01</span><h3>Retrieve</h3><p>The app’s AI finds the logo in your saved artwork.</p></li>
-          <li><span aria-hidden="true">02</span><h3>Scan</h3><p>The camera locates each box on the table.</p></li>
-          <li><span aria-hidden="true">03</span><h3>Mesh</h3><p>The pen samples the surface to map variations in height.</p></li>
-          <li><span aria-hidden="true">04</span><h3>Place</h3><p>The app positions the logo on each box.</p></li>
-          <li class="workflow-review"><span aria-hidden="true">05</span><h3>You review</h3><p>Check the size and position of all six logos. Approve the layout when it looks right.</p></li>
-          <li><span aria-hidden="true">06</span><h3>Draw</h3><p>Cork V1 follows each surface as it draws the logos in ink.</p></li>
+          <li><span aria-hidden="true">01</span><h3>Scan the lids</h3><p>The camera finds each box. The pen touches the surface in several places to measure its height.</p></li>
+          <li><span aria-hidden="true">02</span><h3>Check the layout</h3><p>The app places your saved logo on all six lids. You check the size and position before the pen moves.</p></li>
+          <li><span aria-hidden="true">03</span><h3>Draw the batch</h3><p>Cork V1 adjusts pen pressure as it draws and lifts the pen between boxes. Encoders track the motors so the arms can correct their position.</p></li>
         </ol>
       </section>
       <section class="guide-section guide-faq" aria-labelledby="questions-title">

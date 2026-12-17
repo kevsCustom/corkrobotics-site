@@ -61,6 +61,8 @@
     <script src="/assets/js/design.js?v=20261024-cork-v1" defer></script>
     <link rel="stylesheet" href="/assets/css/identity.css?v=20261216" />
     <script src="/assets/js/product.js?v=20261216-film" defer></script>
+    <link rel="stylesheet" href="/assets/css/batch.css?v=20261216-motion" />
+    <script src="/assets/js/gallery-motion.js?v=20261216-motion" defer></script>
   </head>
   <body class="cinematic-page story-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -82,11 +84,27 @@
     </header>
     <main id="main" class="shell guide-main">
       <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#uses">Ways to use Cork V1</a><span aria-hidden="true">/</span><span aria-current="page">Small-business customization</span></nav>
-      <section class="guide-hero" aria-labelledby="page-title">
-        <div><p class="eyebrow">Small-business customization</p><h1 id="page-title">Your artwork.<br />At work.</h1><p class="guide-intro">For small brands and packaging creators, Cork V1 offers a portable way to explore drawing a saved design onto a small batch. Its phone app’s AI prepares the scanned surfaces and artwork placement. You review the plot before the robot draws with its pen.</p></div>
-        <figure class="guide-photo"><picture><source type="image/webp" srcset="/assets/img/corkbot/corkbot-folded-dark-768.webp 768w, /assets/img/corkbot/corkbot-folded-dark-1536.webp 1536w" sizes="(max-width: 760px) 100vw, 60vw" /><img src="/assets/img/corkbot/corkbot-folded-dark-1536.webp" alt="Cork V1 folded into its compact configuration" width="1536" height="1024" fetchpriority="high" /></picture><figcaption>A compact setup for your next project</figcaption></figure>
+      <section class="guide-hero batch-hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Packaging design</p>
+          <h1 id="page-title">One logo,<br />six boxes.</h1>
+          <p class="guide-intro">Set out the boxes and choose your logo. Cork V1 finds each lid, shows you the layout on your phone and waits for your approval.</p>
+        </div>
+        <figure class="batch-demo" data-motion-feature>
+            <video id="reel-packaging" class="feeder-video" width="1152" height="864" muted playsinline preload="none"
+              poster="/assets/media/corkbot/packaging.webp" data-intro="/assets/media/corkbot/packaging-start.webp"
+              data-motion-src="/assets/media/corkbot/packaging.mp4" data-mobile-src="/assets/media/corkbot/packaging-mobile.mp4"
+              aria-label="Cork V1 draws a mountain logo on each of six kraft box lids, then lifts the pen to reveal all six."></video>
+            <figcaption>
+              <button class="feeder-toggle round-control" type="button" aria-controls="reel-packaging" hidden>
+                <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path data-motion-icon d="m8 5 11 7-11 7Z" /></svg>
+                <span data-motion-label>Play animation</span>
+              </button>
+              <a class="feeder-error" href="/assets/media/corkbot/packaging.mp4" hidden>Open animation</a>
+              <span>Simulated drawing · Time compressed</span>
+            </figcaption>
+          </figure>
       </section>
-      <section class="guide-section" aria-labelledby="batch-title"><div><p class="eyebrow">A small-batch example</p><h2 id="batch-title">One saved logo. Six boxes.</h2></div><div class="guide-prose"><p>Imagine preparing a small run of packaging with the same logo. In Cork V1’s current phone workflow, you can ask the AI to retrieve a saved logo and place it on six boxes in front of the machine. It scans the workspace, meshes the surfaces and prepares the artwork placement.</p><p>You review and accept the prepared plot before Cork V1 draws. That review gives you a chance to check the intended layout across the batch. See the <a href="/how-it-works">complete preparation sequence</a> for what happens at each stage.</p><p>The task begins with your existing artwork. A clear, simple logo is a useful first experiment because it makes the placement and the resulting pen marks easier to inspect.</p></div></section>
       <section class="guide-section" aria-labelledby="sample-title"><div><p class="eyebrow">Before a batch</p><h2 id="sample-title">Evaluate one sample first.</h2></div><div class="guide-prose"><p>A box’s finish affects what a pen leaves behind. Start with a spare sample of the exact packaging you intend to use. Look at how the ink behaves, whether the lines remain readable at your chosen size, and how the material’s texture affects the result.</p><ul class="guide-checklist"><li>Choose the artwork and identify the area you want to mark.</li><li>Check one pen-and-surface combination before committing saleable packaging.</li><li>Review the prepared placement on each item, including margins and orientation.</li><li>Inspect the finished sample before preparing the rest of the batch.</li></ul><p>Keep a record of the pen, packaging and artwork size that you evaluate. A successful sample answers a specific project question; it does not establish compatibility with every box or coating.</p></div></section>
       <section class="guide-section" aria-labelledby="workspace-title"><div><p class="eyebrow">Room for other work</p><h2 id="workspace-title">Bring it out for the job.</h2></div><div class="guide-prose"><p>A small business often shares one table between several tasks. Cork V1’s folding configuration, carry handle and transport case let the robot travel to your workspace. It runs on its integrated battery or plugged-in power, without a permanent bench installation.</p><p>When assessing fit, think about your actual batch size, the time you can spend preparing and inspecting a job, and the finish you want on the packaging. Cork V1’s current pen workflow is a way to explore physical customization; your own sample should guide the decision.</p></div></section><section class="guide-section guide-faq" aria-labelledby="questions-title">
         <div><p class="eyebrow">Your questions</p><h2 id="questions-title">Questions for your business.</h2></div>

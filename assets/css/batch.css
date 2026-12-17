@@ -1,0 +1,23 @@
+/* Keep the complete six-lid view available as a static poster. */
+.cinematic-page .guide-hero.batch-hero { grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); align-items: center; gap: clamp(22px,4vw,78px) }
+.cinematic-page .batch-hero h1 { letter-spacing: -.064em; line-height: 1.04; font-size: clamp(52px,6.25vw,108px) }
+.batch-demo { position: relative; margin: 0; width: 100%; min-width: 0 }
+.batch-demo .feeder-video { display: block; width: 100%; height: auto; aspect-ratio: 4/3; border-radius: 16px }
+.batch-demo figcaption { display: flex; align-items: center; min-height: 44px; margin-top: 10px; gap: 14px; font-size: 13px; color: var(--muted) }
+.batch-demo figcaption > span { margin-left: auto }
+.batch-demo .round-control {
+  min-width: 44px; height: 44px; padding: 0; cursor: pointer;
+  border-radius: 50%; border: 1px solid var(--line); color: var(--ink); background: transparent;
+}
+.batch-demo .round-control:hover { border-color: currentColor }
+.batch-demo[data-play-needed] .round-control { color: var(--paper); background: var(--accent) }
+.batch-demo .round-control svg { width: 18px; height: 18px; vertical-align: middle; stroke-width: 2.6 }
+.batch-demo [data-motion-label] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.batch-demo [hidden] { display: none }
+.batch-demo .feeder-error { color: var(--accent) }
+@media (max-width: 900px) {
+  .cinematic-page .guide-hero.batch-hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding-block: 20px 36px }
+  .cinematic-page .batch-hero h1 { font-size: clamp(44px,11vw,74px) }
+  .cinematic-page .batch-hero .guide-intro { max-width: 48ch; margin-top: 16px }
+  .batch-demo figcaption { font-size: 12px }
+}

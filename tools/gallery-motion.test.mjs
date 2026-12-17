@@ -10,14 +10,13 @@ function events(target = {}) {
   target.emit = name => handlers.get(name)?.forEach(fn => fn());
   return target;
 }
-function page({reduced = false, saveData = false, reject = false, delayed = false, scene = false, count = 1, mobile = false} = {}) {
+function page({reduced = false, saveData = false, reject = false, delayed = false, scene = false, count = 1, mobile = false, observe = true} = {}) {
   const dialog = events({open:false}), imageLink = events();
   const preference = events({matches:reduced}), connection = events({saveData});
   const players = Array.from({length:count}, (_, index) => {
     let finish;
     const label = {}, icon = {setAttribute() {}}, error = {hidden:true};
     const video = events({paused:true, dataset:{motionSrc:`/film-${index}.mp4`}, plays:0});
-    const hint = events({hidden:true});
     if (mobile) video.dataset.mobileSrc = '/phone.mp4';
     if (scene) {
       video.dataset.intro = '/before.webp';
@@ -35,19 +34,20 @@ function page({reduced = false, saveData = false, reject = false, delayed = fals
       played(); return Promise.resolve();
     };
     const button = events({hidden:true,querySelector:s=>s==='[data-motion-label]'?label:icon});
-    const feature = {querySelector:s=>({'.feeder-video':video,'.feeder-toggle':button,'.feeder-error':error, '.tap-play':hint})[s]};
+    const feature = {querySelector:s=>({'.feeder-video':video,'.feeder-toggle':button,'.feeder-error':error})[s]};
     feature.toggleAttribute = (key, enabled) => feature[key] = enabled;
-    return {video,button,label,error,hint,feature,finish:()=>finish()};
+    return {video,button,label,error,feature,finish:()=>finish()};
   });
   const document = events({hidden:false,querySelector:()=>dialog,querySelectorAll:s=>s==='[data-motion-feature]'?players.map(p=>p.feature):[imageLink]});
   class IntersectionObserver {
     constructor(fn) { this.fn=fn; }
-    observe(video) { players.find(p=>p.video===video).visible=(value, intersectionRatio)=>this.fn([{isIntersecting:value, intersectionRatio}]); }
+    observe(video) { players.find(p=>p.video===video).visible=(value, intersectionRatio, bounds)=>this.fn([{isIntersecting:value, intersectionRatio,...bounds}]); }
   }
   const timers = new Map();
   let id = 0;
   const window = events({matchMedia:q=> q.includes('width') ? {matches:mobile} : preference, IntersectionObserver,
     setTimeout(fn) {timers.set(++id, fn); return id;}, clearTimeout(id){timers.delete(id);} });
+  if (!observe) delete window.IntersectionObserver;
   vm.runInNewContext(source,{window,document,navigator:{connection},IntersectionObserver});
   return {...players[0],players,dialog,imageLink,document,window,preference,connection,timers};
 }
@@ -103,7 +103,7 @@ test('the gripper waits for a clear view, lands once and leaves the spec sheet i
   assert.equal(p.video.poster, '/before.webp');
   p.visible(true, .2);
   assert.equal(p.video.plays, 0);
-  p.visible(true, .48);
+  p.visible(true, .74);
   await flush();
   assert.equal(p.video.plays, 1);
   assert.equal(p.feature['data-running'], true);
@@ -184,12 +184,12 @@ test('phone video stays inline and silent, with one-tap recovery when autoplay i
   assert.equal(p.video.playsInline,true);
   assert.equal(p.video.defaultMuted && p.video.muted,true);
   await flush();
-  assert.equal(p.hint.hidden,false);
+  assert.equal(p.button.hidden,false);
   assert.equal(p.video.src,undefined);
-  p.hint.emit('click');
+  p.button.emit('click');
   await flush();
   assert.equal(p.video.paused,false);
-  assert.equal(p.hint.hidden,true);
+  assert.equal(p.label.textContent,'Pause animation');
   assert.equal(p.timers.size,0);
 });
 
@@ -204,12 +204,12 @@ test('a hung mobile request reveals the finished sheet, and a cancelled timer ca
   assert.equal(p.feature['data-running'],true);
   const [expire] = p.timers.values();
   expire();
-  assert.equal(p.hint.hidden,false);
+  assert.equal(p.button.hidden,false);
   assert.equal(p.video.poster,'/after.webp');
   assert.equal(p.feature['data-complete'],true);
   p.finish();await flush();
   assert.equal(p.video.paused,true);
-  p.hint.emit('click');p.finish();await flush();
+  p.button.emit('click');p.finish();await flush();
   assert.equal(p.video.paused,false);
 });
 
@@ -217,11 +217,11 @@ test('rejected manual playback retains a usable direct link and poster', async()
   const p=page({scene:true,mobile:true,reject:true,reduced:true});
   p.visible(true,1);
   assert.equal(p.video.src,undefined);
-  assert.equal(p.hint.hidden,false);
-  p.hint.emit('click');await flush();
+  assert.equal(p.button.hidden,false);
+  p.button.emit('click');await flush();
   assert.equal(p.error.hidden,false);
   assert.equal(p.video.poster,'/after.webp');
-  assert.equal(p.hint.hidden,true);
+  assert.equal(p.button.hidden,true);
 });
 
 test('a mobile media error switches to the original encode only once', async()=>{
@@ -233,4 +233,23 @@ test('a mobile media error switches to the original encode only once', async()=>
   retry();await flush();
   assert.equal(p.video.src,'/film-0.mp4');
   assert.equal(p.video.plays,2);
+});
+
+test('a landscape phone can start an animation taller than the viewport', async () => {
+  const p = page({scene:true, mobile:true});
+  p.visible(true, .4, {rootBounds:{height:360}, intersectionRect:{height:185}});
+  assert.equal(p.video.src, undefined);
+  p.visible(true, .5, {rootBounds:{height:360}, intersectionRect:{height:248}});
+  await flush();
+  assert.equal(p.video.src, '/phone.mp4');
+  assert.equal(p.video.paused, false);
+});
+
+test('the optional play button is available without visibility observation', async () => {
+  const p = page({scene:true, observe:false});
+  assert.equal(p.video.poster, '/after.webp');
+  assert.equal(p.button.hidden, false);
+  p.button.emit('click');
+  await flush();
+  assert.equal(p.video.paused, false);
 });

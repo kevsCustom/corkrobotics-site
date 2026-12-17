@@ -7,21 +7,49 @@ const load = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 const html = await load('index.html');
 const scripts = await Promise.all(['gallery-motion', 'showcase'].map(name => load('assets/js/' + name + '.js')));
 const flush = () => new Promise(resolve => setImmediate(resolve));
+const how = await load('how-it-works.html');
+const business = await load('uses/business-customization.html');
 
-test('each plot has a real poster, a deferred source and a matching selector', async () => {
-  const plots = [...html.matchAll(/<figure class="plot" id="([^"]+)"([^>]*)>\s*<video ([^>]+)>/g)];
-  assert.equal(plots.length, 3);
-  for (const [i, [,id, attrs, video]] of plots.entries()) {
-    assert.equal(attrs.includes('hidden'), i !== 0);
-    assert.ok(html.includes('aria-pressed="' + String(i === 0) + '" aria-controls="' + id + '"'));
-    assert.match(video, /muted.*playsinline preload="none"/);
-    assert.doesNotMatch(video, /\ssrc=/);
-    const poster = video.match(/\s(data-)?poster="([^"]+)"/);
-    assert.equal(Boolean(poster[1]), i !== 0);
-    for (const path of [poster[2], video.match(/data-motion-src="([^"]+)"/)[1]]) {
-      assert.ok((await stat(new URL('..' + path, import.meta.url))).size > 0);
-    }
+test('the only hero animation is an inline loop and the launch action is always available', () => {
+  const hero = html.match(/<section class="opening"[^]*?<\/section>/)[0];
+  assert.equal(hero.match(/<video /g).length, 1);
+  assert.match(hero, /muted loop playsinline/);
+  assert.match(hero, /studio-loop\.mp4/);
+  assert.match(hero, /href="\/launch#signup"/);
+  assert.doesNotMatch(hero, /data-film|plot-picker|hello|fullscreen|\scontrols\b/);
+});
+
+test('the illustration, fold and spec animations are separate visible scenes', () => {
+  assert.doesNotMatch(html, /plot-picker|plot-hello|data-picture|data-detail|class="steps"/);
+  const figures = [...html.matchAll(/<figure [^>]*data-motion-feature[^>]*>[^]*?<\/figure>/g)];
+  assert.equal(figures.length, 4);
+  for (const [i, id] of ['studio-loop','pacific','fold','grip-specs'].entries()) {
+    const [figure] = figures[i];
+    assert.doesNotMatch(figure, /<figure [^>]*hidden|<video [^>]*hidden/);
+    assert.ok(figure.includes('id="reel-' + id + '"'));
+    assert.ok(figure.includes('aria-controls="reel-' + id + '"'));
+    assert.ok(figure.includes('class="feeder-error"'));
   }
+});
+
+test('both workflow guides lead with a visual batch example and a complete poster', () => {
+  for (const page of [how, business]) {
+    const start = page.match(/<section class="guide-hero[^]*?<\/section>/)[0];
+    assert.match(start, /packaging\.mp4/);
+    assert.match(start, /poster="[^"]*packaging\.webp"/);
+    assert.match(start, /data-intro="[^"]*packaging-start\.webp"/);
+    assert.match(page, /gallery-motion\.js/);
+    assert.doesNotMatch(page, /Imagine preparing|Example request/);
+  }
+});
+
+test('professional fields are visible in the last section with no disclosure to open', () => {
+  const section = html.slice(html.indexOf('<section class="applications"'), html.indexOf('</main>'));
+  assert.match(section, /id="uses"/);
+  assert.doesNotMatch(section, /<details|<p>|<button/);
+  assert.equal(section.match(/<section/g).length, 1);
+  assert.equal(section.match(/href="\/uses\//g).length, 3);
+  for (const field of ['Packaging design','Illustration','Robotics education']) assert.ok(section.includes(field));
 });
 
 function setup(reduced = false) {
@@ -30,100 +58,69 @@ function setup(reduced = false) {
     getAttribute(key) { return this[key]; },
     emit(type) { this.dispatchEvent(new Event(type)); }
   }, extra);
-  const players = ['bloom', 'hello', 'pacific'].map((id, i) => {
+  const players = ['studio-loop', 'pacific', 'fold', 'grip-specs'].map((id, i) => {
     const label = node(), icon = node();
     const pause = node({querySelector: s => s === '[data-motion-label]' ? label : icon});
     const video = node({
-      paused:true, poster:i ? '' : 'bloom.webp', dataset:{motionSrc:id + '.mp4', poster:id + '.webp'},
-      async play() { this.paused = this.ended = false; this.emit('play'); },
+      paused:true, loop:i === 0, poster:id + '.webp',
+      dataset:{motionSrc:id + '.mp4', mobileSrc:id + '-mobile.mp4'},
+      async play() { this.paused = this.ended = false; this.emit('play'); this.emit('playing'); },
       pause() { this.paused = true; this.emit('pause'); }
     });
-    const button = node({'aria-controls':id});
-    const stage = node({hidden:i !== 0, querySelector: s => ({
-      '.feeder-video':video, video, '.feeder-toggle':pause, '.feeder-error':{}
+    const stage = node({hidden:false, querySelector:s => ({
+      '.feeder-video':video, '.feeder-toggle':pause, '.feeder-error':{}
     })[s]});
-    return {id,stage,video,button,pause,label};
+    return {id,stage,video,pause,label};
   });
-  const picker = node({hidden:true, querySelectorAll: () => players.map(p => p.button)});
-  const steps = ['pressure','scan','preview','feedback'].map((picture,i) => node({open:i===0,dataset:{picture}}));
-  const images = steps.map(s => ({dataset:{detail:s.dataset.picture}}));
   const classes = new Set();
   const tray = node({classList:{add: c => classes.add(c), remove: (...items) => items.forEach(c => classes.delete(c))}});
   const replay = node({hidden:true});
   const document = node({
-    querySelector: s => ({'.plot-picker':picker, '.feed-tray':tray, '.feed-replay':replay})[s],
-    querySelectorAll: s => ({
-      '[data-motion-feature]':players.map(p => p.stage), '.steps details':steps, '[data-detail]':images
-    })[s] ?? (s.includes('.feed-tray') ? [tray] : []),
-    getElementById: id => players.find(p => p.id === id)?.stage
+    querySelector: s => ({'.feed-tray':tray, '.feed-replay':replay})[s],
+    querySelectorAll: s => s === '[data-motion-feature]' ? players.map(p => p.stage) : s.includes('.feed-tray') ? [tray] : [],
+    getElementById: () => null
   });
   class IntersectionObserver {
     constructor(callback) { this.callback = callback; }
     observe(target) { target.seen = (isIntersecting,intersectionRatio) => this.callback([{isIntersecting,intersectionRatio,target}]); }
     unobserve(target) { delete target.seen; }
   }
-  const window = node({innerHeight: 800, IntersectionObserver, matchMedia: () => node({matches:reduced})});
+  const window = node({innerHeight: 800, IntersectionObserver, setTimeout, clearTimeout, matchMedia: () => node({matches:reduced})});
   for (const src of scripts) vm.runInNewContext(src, {document,window,IntersectionObserver,Event,navigator:{}});
-  return {players,picker,steps,images,tray,classes,replay};
+  return {players,tray,classes,replay};
 }
 
-test('switching pauses the previous reel immediately and leaves unused media unloaded', async () => {
-  const {players:[a,b,c],picker} = setup();
-  assert.equal(picker.hidden, false);
-  a.video.seen(true);
-  b.button.emit('click');
-  assert.equal(a.video.paused, true);
-  assert.equal(a.stage.hidden, true);
-  assert.equal(b.video.poster, 'hello.webp');
-  assert.equal(b.button['aria-pressed'], 'true');
-  b.video.seen(true);
-  await flush();
-  assert.equal(b.video.paused, false);
-  assert.equal(c.video.src, undefined);
-  assert.equal(c.video.poster, '');
-  a.video.seen(true);
-  await flush();
-  assert.equal(a.video.paused, true);
+test('scroll starts each scene without a tap, loading only visible video', async () => {
+  for (const {id, video, pause, label} of setup().players) {
+    assert.equal(video.src, undefined);
+    assert.equal(pause.hidden, true);
+    video.seen(true, .08);
+    if (!video.loop) assert.equal(video.src, undefined);
+    video.seen(true, .64);
+    if (!video.loop) assert.equal(video.src, undefined);
+    video.seen(true, .75);
+    await flush();
+    assert.equal(video.src, id + '.mp4');
+    assert.equal(video.paused, false);
+    assert.equal(label.textContent, 'Pause animation');
+    video.seen(false, 0);
+    assert.equal(video.paused, true);
+  }
 });
 
-test('a completed drawing can be replayed and a manual pause survives a switch', async () => {
-  const {players:[a,b]} = setup();
-  b.button.emit('click');
-  b.video.seen(true);
-  await flush();
-  b.video.paused = b.video.ended = true;
-  b.video.emit('ended');
-  assert.equal(b.label.textContent, 'Replay animation');
-  b.pause.emit('click');
-  await flush();
-  assert.equal(b.video.paused, false);
-  b.pause.emit('click');
-  a.button.emit('click');
-  b.button.emit('click');
-  b.video.seen(true);
-  await flush();
-  assert.equal(b.video.paused, true);
-});
-
-test('reduced motion keeps the sheet visible and lets visitors start the chosen plot explicitly', async () => {
-  const {players:[,,c], classes} = setup(true);
+test('reduced motion keeps the poster and invitation visible and offers playback', async () => {
+  const {players:[, illustration], classes} = setup(true);
   assert.equal(classes.size, 0);
-  c.button.emit('click');
-  c.video.seen(true);
-  assert.equal(c.video.src, undefined);
-  c.pause.emit('click');
+  illustration.video.seen(true, 1);
+  assert.equal(illustration.video.src, undefined);
+  assert.equal(illustration.pause.hidden, false);
+  illustration.pause.emit('click');
   await flush();
-  assert.equal(c.video.src, 'pacific.mp4');
-  assert.equal(c.video.paused, false);
+  assert.equal(illustration.video.paused, false);
 });
 
-test('step artwork follows the open detail and the signup invitation feeds once', () => {
-  const {steps,images,classes,tray} = setup();
-  steps[2].open = true;
-  steps[2].emit('toggle');
-  assert.deepEqual(steps.map(s => s.open), [false,false,true,false]);
-  assert.deepEqual(images.filter(i => !i.hidden).map(i => i.dataset.detail), ['preview']);
-  tray.seen(false);
+test('the signup invitation feeds once', () => {
+  const {classes,tray} = setup();
   assert.deepEqual([...classes], ['waiting']);
   tray.seen(true);
   assert.deepEqual([...classes], ['in-view']);
@@ -183,10 +180,12 @@ test('large product headings stay inside the page and film, away from the consen
   assert.equal(css.match(/\.v1-home :where\(main, \.film-dialog\) h2 \{/g)?.length, 2);
 });
 
-test('the five homepage scenes have compact, on-demand mobile encodes and a tap fallback', async () => {
-  const scenes = [...html.matchAll(/<video [^>]+data-mobile-src="([^"]+)"[^>]*>/g)];
-  assert.equal(scenes.length, 5);
+test('every scene has a smaller on-demand mobile encode and a poster', async () => {
+  const scenes = [...(html + how + business).matchAll(/<video [^>]+data-mobile-src="([^"]+)"[^>]*>/g)];
+  assert.equal(scenes.length, 6);
   for (const [tag, url] of scenes) {
+    const poster = tag.match(/poster="([^"]+)"/)[1];
+    assert.ok((await stat(new URL('..' + poster, import.meta.url))).size > 0);
     const source = tag.match(/data-motion-src="([^"]+)"/)[1];
     assert.equal(url.split('?')[0], source.split('?')[0].replace('.mp4', '-mobile.mp4'));
     assert.match(tag, /muted.*playsinline preload="none"/);
@@ -195,14 +194,4 @@ test('the five homepage scenes have compact, on-demand mobile encodes and a tap 
     const desktop = await stat(new URL('..' + source, import.meta.url));
     assert.ok(phone.size > 0 && phone.size < desktop.size / 2);
   }
-  assert.equal(html.match(/class="tap-play" hidden/g)?.length, 3);
-});
-
-test('selecting a drawing starts it during the tap even before its intersection update', async () => {
-  const {players:[first, second]} = setup();
-  first.video.seen(true);
-  second.video.getBoundingClientRect = () => ({top:10,bottom:300,height:290});
-  second.button.emit('click');
-  assert.equal(first.video.paused, true);
-  assert.equal(second.video.paused, false);
 });

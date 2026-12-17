@@ -46,12 +46,12 @@
     <link rel="stylesheet" href="/assets/css/design.css?v=20261024-icons" />
     <link rel="stylesheet" href="/assets/css/colorways.css?v=20261026-mask-r6" />
     <link rel="stylesheet" href="/assets/css/feeder.css?v=20261028-home" />
-    <script src="/assets/js/gallery-motion.js?v=20261216-phone" defer></script>
+    <script src="/assets/js/gallery-motion.js?v=20261216-motion" defer></script>
     <script src="/assets/js/colorways.js?v=20261216" defer></script>
     <script src="/assets/js/design.js?v=20261024-cork-v1" defer></script>
     <link rel="stylesheet" href="/assets/css/identity.css?v=20261216-phone" />
-    <link rel="stylesheet" href="/assets/css/showcase.css?v=20261216-phone" />
-    <script src="/assets/js/showcase.js?v=20261216-phone" defer></script>
+    <link rel="stylesheet" href="/assets/css/showcase.css?v=20261216-motion" />
+    <script src="/assets/js/showcase.js?v=20261216-motion" defer></script>
   </head>
   <body class="v1-home">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -78,40 +78,41 @@
           <div class="hero-message">
             <p class="kicker">Portable drawing robot</p>
             <h1 id="hero-title">Cork V1<span>.</span></h1>
-            <p class="hero-lead">Draw on paper, cards, and packaging with a real pen.</p>
+            <p class="hero-lead">Draw directly on paper, cards and boxes with a real pen.</p>
             <div class="hero-actions">
               <a class="action" href="/launch#signup">Get launch updates <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-              <a class="watch" href="/assets/media/corkbot/in-touch.mp4?v=20261216-silent" data-film="inTouch"><span><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M7 4.5 19 12 7 19.5Z"/></svg></span>Watch film</a>
             </div>
           </div>
-          <figure class="plot" id="plot-bloom" data-motion-feature aria-label="Geometry animation">
-            <video id="reel-bloom" class="feeder-video" width="1400" height="1000" muted loop playsinline preload="none"
-              poster="/assets/media/corkbot/bloom.webp" data-motion-src="/assets/media/corkbot/bloom.mp4" data-mobile-src="/assets/media/corkbot/bloom-mobile.mp4" aria-label="Cork V1 tracing a pale blue rosette on graphite paper"></video>
-            <button type="button" class="tap-play" hidden>Play drawing</button>
+          <figure class="plot" data-motion-feature>
+            <video id="reel-studio-loop" class="feeder-video" width="1372" height="980" muted loop playsinline preload="none"
+              poster="/assets/media/corkbot/bloom.webp"
+              data-motion-src="/assets/media/corkbot/studio-loop.mp4" data-mobile-src="/assets/media/corkbot/studio-loop-mobile.mp4"
+              aria-label="Sky Blue Cork V1 traces a rosette, then a close-up shows the camera and pen drawing a coastal landscape."></video>
             <figcaption>
-              <button class="feeder-toggle round-control" type="button" aria-controls="reel-bloom" hidden>
+              <button class="feeder-toggle round-control" type="button" aria-controls="reel-studio-loop" hidden>
                 <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path data-motion-icon d="m8 5 11 7-11 7Z" /></svg>
                 <span data-motion-label>Play animation</span>
               </button>
-              <a class="feeder-error" href="/assets/media/corkbot/bloom.mp4" hidden>Open animation</a>
+              <a class="feeder-error" href="/assets/media/corkbot/studio-loop.mp4" hidden>Open animation</a>
             </figcaption>
           </figure>
-          <figure class="plot" id="plot-hello" data-motion-feature aria-label="Handwriting animation" hidden>
-            <video id="reel-hello" class="feeder-video" width="1400" height="1000" muted playsinline preload="none"
-              data-poster="/assets/media/corkbot/hello.webp" data-motion-src="/assets/media/corkbot/hello.mp4" data-mobile-src="/assets/media/corkbot/hello-mobile.mp4" aria-label="Cork V1 writing Hello in flowing blue script"></video>
-            <button type="button" class="tap-play" hidden>Play drawing</button>
-            <figcaption>
-              <button class="feeder-toggle round-control" type="button" aria-controls="reel-hello" hidden>
-                <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path data-motion-icon d="m8 5 11 7-11 7Z" /></svg>
-                <span data-motion-label>Play animation</span>
-              </button>
-              <a class="feeder-error" href="/assets/media/corkbot/hello.mp4" hidden>Open animation</a>
-            </figcaption>
-          </figure>
-          <figure class="plot" id="plot-pacific" data-motion-feature aria-label="Illustration animation" hidden>
-            <video id="reel-pacific" class="feeder-video" width="1400" height="1000" muted playsinline preload="none"
-              data-poster="/assets/media/corkbot/pacific.webp" data-motion-src="/assets/media/corkbot/pacific.mp4" data-mobile-src="/assets/media/corkbot/pacific-mobile.mp4" aria-label="A close-up of the pen drawing waves below a sailboat"></video>
-            <button type="button" class="tap-play" hidden>Play drawing</button>
+          <a class="explore" href="#corkbot"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3v18m-7-7 7 7 7-7"/></svg> Explore Cork V1</a>
+        </div>
+      </section>
+
+      <section class="machine" id="corkbot" aria-labelledby="mechanism-title">
+        <div class="shell machine-inside">
+          <div class="how-copy" id="software">
+            <p class="kicker">How it works</p>
+            <h2 id="mechanism-title">Just lay the paper down.</h2>
+            <p class="process">The camera finds the edges. You check the layout on your phone, then Cork V1 adjusts the pen pressure as it draws. No tape or clamps.</p>
+            <a class="line-link" href="/how-it-works">See how it works <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+          <figure class="mechanism" data-motion-feature>
+            <video id="reel-pacific" class="feeder-video" width="1176" height="840" muted playsinline preload="none"
+              poster="/assets/media/corkbot/pacific.webp"
+              data-motion-src="/assets/media/corkbot/pacific.mp4" data-mobile-src="/assets/media/corkbot/pacific-mobile.mp4"
+              aria-label="Cork V1 draws waves beneath a sailboat in blue ink on a loose sheet of paper."></video>
             <figcaption>
               <button class="feeder-toggle round-control" type="button" aria-controls="reel-pacific" hidden>
                 <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path data-motion-icon d="m8 5 11 7-11 7Z" /></svg>
@@ -120,71 +121,31 @@
               <a class="feeder-error" href="/assets/media/corkbot/pacific.mp4" hidden>Open animation</a>
             </figcaption>
           </figure>
-          <a class="explore" href="#corkbot"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3v18m-7-7 7 7 7-7"/></svg> Explore Cork V1</a>
-          <div class="plot-picker" role="group" aria-label="Choose a drawing animation" hidden>
-            <button type="button" aria-pressed="true" aria-controls="plot-bloom"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2c8 0 8 20 0 20S4 2 12 2ZM2 12c0-8 20-8 20 0S2 20 2 12ZM5 5c5-5 19 9 14 14S0 10 5 5ZM5 19C0 14 14 0 19 5S10 24 5 19Z"/></svg>Geometry</button>
-            <button type="button" aria-pressed="false" aria-controls="plot-hello"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M2 17C9 13 19 3 14 3S3 20 8 20s10-14 6-10-3 12 2 7 2-4 4-2l2 1"/></svg>Handwriting</button>
-            <button type="button" aria-pressed="false" aria-controls="plot-pacific"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M2 18 9 8l7 10M13 14l4-5 5 9H2Zm6-13a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 1 1 4.5 0Z"/></svg>Illustration</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="machine" id="corkbot" aria-labelledby="mechanism-title">
-        <div class="shell machine-inside">
-          <div class="how-copy" id="software">
-            <p class="kicker">How it works</p>
-            <h2 id="mechanism-title">A lighter touch.</h2>
-            <div class="steps">
-              <details name="technology" data-picture="pressure" open>
-                <summary>Pressure control</summary>
-                <p>Cork V1 adjusts the pressure at the pen tip, so you can draw on loose paper without tape or clamps.</p>
-              </details>
-              <details name="technology" data-picture="scan">
-                <summary>Automatic scanning</summary>
-                <p>Set down one card or several. The camera locates each one, and the pen samples the height of the surface.</p>
-              </details>
-              <details name="technology" data-picture="preview">
-                <summary>Artwork placement</summary>
-                <p>Ask the phone app to place a design on each item. Check the layout and approve it before the robot starts drawing.</p>
-              </details>
-              <details name="technology" data-picture="feedback">
-                <summary>Motion control</summary>
-                <p>Encoders track the motors as they turn. The controller uses that feedback to correct the arm’s position.</p>
-              </details>
-            </div>
-            <a class="line-link" href="/how-it-works">See the full workflow <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-          </div>
-          <figure class="mechanism" aria-label="Cork V1 design details">
-            <img src="/assets/media/corkbot/pressure.webp" width="1280" height="720" loading="lazy" alt="The tip of the pen drawing a single fine line" data-detail="pressure" />
-            <img src="/assets/media/corkbot/scan.webp" width="1280" height="720" loading="lazy" alt="The camera scanning two pieces of paper" data-detail="scan" hidden />
-            <img src="/assets/media/corkbot/preview.webp" width="1280" height="720" loading="lazy" alt="The Pacific illustration positioned inside the edge of a sheet" data-detail="preview" hidden />
-            <img src="/assets/media/corkbot/feedback.webp" width="1280" height="720" loading="lazy" alt="Exploded view of the motor and encoder board" data-detail="feedback" hidden />
-          </figure>
         </div>
       </section>
       <section id="portability" class="portable" aria-labelledby="spec-heading">
         <div class="shell workbench">
           <div class="spec-copy">
-            <p class="kicker">Specifications</p>
+            <p class="kicker">Portability</p>
             <h2 id="spec-heading">Fold it up<br /> and go.</h2>
-            <p>Fold the arms and lift by the handle. Run on battery power or plug in.</p>
+            <p>Fold the arms in, lift the handle and take it to your next job. Use the battery or plug it in.</p>
             <dl class="dimensions">
               <div><dt>Core footprint</dt><dd>200 × 191 <small>mm</small></dd></div>
-              <div><dt>Motion</dt><dd>3 <small>axes</small></dd></div>
+              <div><dt>Drawing area</dt><dd>300 × 350 <small>mm</small></dd></div>
             </dl>
-            <p class="dimension-note">Reach varies by tool and base.</p>
+            <p class="dimension-note">3 axes · Reach varies by tool and base.</p>
           </div>
           <figure class="dimension-scene" data-motion-feature>
-            <video id="reel-dimensions" class="feeder-video" width="1440" height="864" muted playsinline preload="none"
-              poster="/assets/media/corkbot/dimensions.webp" data-intro="/assets/media/corkbot/dimensions-start.webp"
-              data-motion-src="/assets/media/corkbot/dimensions.mp4" data-mobile-src="/assets/media/corkbot/dimensions-mobile.mp4" aria-label="Cork V1 writes its 300 × 350 mm drawing area in blue ink"></video>
+            <video id="reel-fold" class="feeder-video" width="1440" height="864" muted playsinline preload="none"
+              poster="/assets/media/corkbot/fold.webp" data-intro="/assets/media/corkbot/fold-start.webp"
+              data-motion-src="/assets/media/corkbot/fold.mp4" data-mobile-src="/assets/media/corkbot/fold-mobile.mp4"
+              aria-label="The two arms fold against the body of Cork V1, then the carry handle swings upright."></video>
             <figcaption>
-              <button class="feeder-toggle round-control" type="button" aria-controls="reel-dimensions" hidden>
+              <button class="feeder-toggle round-control" type="button" aria-controls="reel-fold" hidden>
                 <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path data-motion-icon d="m8 5 11 7-11 7Z" /></svg>
                 <span data-motion-label>Play animation</span>
               </button>
-              <a class="feeder-error" href="/assets/media/corkbot/dimensions.mp4" hidden>Open animation</a>
-              <span>Drawing area <span class="text-measure">300 × 350 mm</span></span>
+              <a class="feeder-error" href="/assets/media/corkbot/fold.mp4" hidden>Open animation</a>
             </figcaption>
           </figure>
           <details class="prototype-proof">
@@ -239,7 +200,7 @@
         </div>
       </section>
       <div id="modules">
-        <section class="shell making" id="uses" aria-labelledby="making-title">
+        <section class="shell making" id="specs" aria-labelledby="making-title">
           <figure class="placing-scene" id="four-axis-gripper" data-motion-feature>
             <div class="placement">
               <video id="reel-grip-specs" class="feeder-video" width="1350" height="1080" muted playsinline preload="none"
@@ -273,15 +234,6 @@
             <h2 id="making-title">At a glance.</h2>
             <p>Get 2+ hours of continuous use on one charge. With shorter drawing sessions, a charge can last a full workday.</p>
             <a class="line-link" href="/how-it-works">How it works <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-            <details class="use-details">
-              <summary>More ways to use Cork V1 <span aria-hidden="true">+</span></summary>
-              <div class="use-links">
-                <a class="line-link" href="/uses/art-and-making">Art and illustration <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-                <a class="line-link" href="/uses/business-customization">Custom packaging <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-                <a class="line-link" href="/uses/robotics-learning">Robotics education <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-                <a class="line-link" href="/downloads">Cork Studio and downloads <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-              </div>
-            </details>
           </div>
         </section>
         <div class="shell future">
@@ -316,6 +268,26 @@
               <p>We’ll email you when Cork V1 goes live.</p>
               <div class="hero-actions"><a class="action" href="/launch#signup">Get launch updates <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="idea" href="mailto:hello@corkrobotics.com?subject=An%20idea%20for%20Cork%20V1">Share an idea <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="applications" id="uses" aria-labelledby="applications-title">
+        <div class="shell">
+          <h2 id="applications-title">Applications</h2>
+          <div class="fields">
+            <a href="/uses/business-customization">
+              <img src="/assets/media/corkbot/packaging-field.webp" loading="lazy" width="960" height="600" alt="Six kraft boxes marked with the same mountain logo" />
+              <span>Packaging design <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+            </a>
+            <a href="/uses/art-and-making">
+              <img src="/assets/media/corkbot/illustration-field.webp" loading="lazy" width="960" height="540" alt="A landscape drawn in pen and ink" />
+              <span>Illustration <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+            </a>
+            <a href="/uses/robotics-learning">
+              <img src="/assets/media/corkbot/motion-field.webp" loading="lazy" width="960" height="540" alt="An exploded view of the motor and its encoder" />
+              <span>Robotics education <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+            </a>
           </div>
         </div>
       </section>
