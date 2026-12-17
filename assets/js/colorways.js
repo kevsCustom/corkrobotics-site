@@ -37,6 +37,7 @@
     const choice = event.target;
     if (!choices.includes(choice)) return;
     const token = ++request;
+    status.removeAttribute('data-ready');
     settle();
     if (choice === current) {
       stage.removeAttribute('aria-busy');
@@ -72,6 +73,7 @@
       name.textContent = choice.dataset.label;
       number.textContent = `${String(choices.indexOf(choice) + 1).padStart(2, '0')} / ${String(choices.length).padStart(2, '0')}`;
       comparisonName.textContent = choice.dataset.label;
+      status.setAttribute('data-ready', '');
       status.textContent = `${choice.dataset.label} selected.`;
       if (choice.value === 'black') renderComparison(false);
     } catch {

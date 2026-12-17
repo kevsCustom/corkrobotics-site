@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101315" />
     <title>Cork V1 Kickstarter launch updates — Cork Robotics</title>
-    <meta name="description" content="Join Cork V1’s free launch list and confirm your email for updates on the portable, battery-powered robot with phone AI. Launching early 2027 on Kickstarter." />
+    <meta name="description" content="Join Cork V1’s free launch list and confirm your email for updates on the portable, battery-powered robot with phone AI. Planned for early 2027." />
     <meta property="og:title" content="Cork V1 Kickstarter launch updates — Cork Robotics" />
     <meta property="og:description" content="Cork V1 is launching in early 2027 on Kickstarter. Get product updates and launch news. Free to join." />
     <meta property="og:image" content="https://corkrobotics.com/assets/img/corkbot/corkbot-social.jpg" />
@@ -32,29 +32,41 @@
     <link rel="stylesheet" href="/assets/css/design.css?v=20261024-icons" />
     <link rel="stylesheet" href="/assets/css/page-scenes.css?v=20261022" />
     <script src="/assets/js/design.js?v=20261024-cork-v1" defer></script>
+    <link rel="stylesheet" href="/assets/css/identity.css?v=20261216" />
+    <script src="/assets/js/product.js?v=20261216-film" defer></script>
   </head>
   <body class="cinematic-page launch-page">
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="launch-header">
+    <header class="site-header masthead">
       <div class="shell header-row">
         <a class="wordmark" href="/" aria-label="Cork Robotics home"><img src="/assets/img/logo-nav.png" alt="" width="29" height="32" /><span>Cork Robotics</span></a>
-        <a class="text-link header-link" href="/">Explore Cork V1 <span aria-hidden="true"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+          <span>Menu</span><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 8h18M3 16h18"/></svg>
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+          <a href="/#corkbot">Cork V1</a>
+          <a href="/how-it-works">How it works</a>
+          <a href="/projects">Projects</a>
+          <a href="/gallery">Gallery</a>
+          <a href="/downloads">Downloads</a>
+        </nav>
+        <a class="top-action" href="#signup">Launch updates <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
     </header>
 
     <main id="main" data-launch-page>
       <section class="launch-hero shell" aria-labelledby="launch-title">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Launching early 2027 on Kickstarter</p>
-          <h1 id="launch-title">A robot for<br />your next idea.</h1>
-          <p class="hero-description">Meet Cork V1. A portable robot for drawing and making, with battery or plug-in power and a phone app with AI to prepare your next project.</p>
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Planned for early 2027</p>
+          <h1 id="launch-title">Cork V1 launch.</h1>
+          <p class="hero-description">Our portable drawing robot is coming to Kickstarter. Join the list for the date, pricing, and final package.</p>
 
         </div>
 
           <div id="signup" class="signup-panel" aria-labelledby="signup-title">
             <span id="join" aria-hidden="true"></span>
-            <h2 id="signup-title">Be there when it launches.</h2>
-            <p class="signup-description">Get product updates and the email when Cork V1 arrives on Kickstarter.</p>
+            <h2 id="signup-title">Get launch updates.</h2>
+            <p class="signup-description">Sign up for product news and an email on launch day.</p>
             <p class="signup-availability" id="signup-availability" role="status">Checking signup availability…</p>
             <div id="signup-unavailable" hidden>
               <p>Email signup is being prepared.</p>
@@ -98,14 +110,6 @@
         </figure>
       </section>
 
-      <section class="possibilities shell" aria-labelledby="possibilities-title">
-        <div class="section-heading"><p class="eyebrow">Small robot. Open possibilities.</p><h2 id="possibilities-title">Start with a pen.<br />See where it takes you.</h2><p>A folding arm, a carry handle, and a case for the next stop. Cork V1 brings robotic motion to your work surface, without a permanent bench installation.</p></div>
-        <div class="feature-list">
-          <article><span class="detail-number" aria-hidden="true">01 /</span><div><h3>Put ideas on paper.</h3><p>The pen configuration turns Cork V1 into a drawing machine. Follow along as we share real drawings and demonstrations.</p></div></article>
-          <article><span class="detail-number" aria-hidden="true">02 /</span><div><h3>Take the project with you.</h3><p>Carry Cork V1 in its case and choose integrated battery or plug-in power. A compact setup makes room for the things you want to create.</p></div></article>
-          <article><span class="detail-number" aria-hidden="true">03 /</span><div><h3>Ask. Review. Make.</h3><p>Ask the phone app’s AI to use a saved logo on six boxes. It retrieves the artwork, scans and meshes the surfaces, and places the drawing. You review and accept the prepared plot before Cork V1 starts. <a href="/how-it-works">See the phone workflow</a>.</p></div></article>
-        </div>
-      </section>
 
       <section class="faq-section shell" aria-labelledby="faq-title">
         <div><p class="eyebrow">A few things to know</p><h2 id="faq-title">Before the launch.</h2></div>
@@ -131,6 +135,6 @@
       <div class="shell kickstarter-follow" id="kickstarter-follow" hidden><p>Prefer to follow the campaign on Kickstarter?</p><a class="text-link" id="kickstarter-link" href="#">Follow Cork V1 on Kickstarter <span aria-hidden="true"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span></a></div>
     </main>
 
-    <footer class="launch-footer"><div class="shell footer-monument" aria-hidden="true">Cork Robotics</div><div class="shell footer-row"><span>© <span data-year>2026</span> Cork Robotics</span><nav aria-label="Footer navigation"><a href="/projects">Projects</a><a href="/how-it-works">How it works</a><a href="/#uses">Ways to use Cork V1</a><a href="/downloads">Downloads</a><a href="/launch-privacy">Privacy notice</a><a href="mailto:hello@corkrobotics.com">Contact</a><a href="/">Explore Cork V1</a><a href="https://www.youtube.com/@CorkRobotics">YouTube</a><a href="https://www.instagram.com/corkrobotics/">Instagram</a><a href="https://www.reddit.com/user/CorkRobotics/">Reddit</a></nav></div></footer>
+    <footer class="launch-footer"><div class="shell footer-row"><span>© <span data-year>2026</span> Cork Robotics</span><nav aria-label="Footer navigation"><a href="/projects">Projects</a><a href="/how-it-works">How it works</a><a href="/#uses">Ways to use Cork V1</a><a href="/downloads">Downloads</a><a href="/launch-privacy">Privacy notice</a><a href="mailto:hello@corkrobotics.com">Contact</a><a href="/">Explore Cork V1</a><a href="https://www.youtube.com/@CorkRobotics">YouTube</a><a href="https://www.instagram.com/corkrobotics/">Instagram</a><a href="https://www.reddit.com/user/CorkRobotics/">Reddit</a></nav></div></footer>
   </body>
 </html>

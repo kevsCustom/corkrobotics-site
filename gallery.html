@@ -29,34 +29,25 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/assets/css/product.css?v=20261018-seo-complete" />
     <link rel="stylesheet" href="/assets/css/gallery.css?v=20261028-shared-feeder" />
-    <script src="/assets/js/product.js?v=20261024-icons" defer></script>
+    <script src="/assets/js/product.js?v=20261216-film" defer></script>
     <script src="/assets/js/gallery.js?v=20260917" defer></script>
     <link rel="stylesheet" href="/assets/css/feeder.css?v=20261028-home" />
-    <script src="/assets/js/gallery-motion.js?v=20261101-gripper" defer></script>
+    <script src="/assets/js/gallery-motion.js?v=20261216-plots" defer></script>
     <link rel="stylesheet" href="/assets/css/analytics.css?v=20261011" />
     <script src="/assets/js/analytics-config.js?v=20261011" defer></script>
     <script src="/assets/js/analytics.js?v=20261105-projects" defer></script>
     <link rel="stylesheet" href="/assets/css/design.css?v=20261024-icons" />
     <link rel="stylesheet" href="/assets/css/page-scenes.css?v=20261022" />
     <script src="/assets/js/design.js?v=20261024-cork-v1" defer></script>
+    <link rel="stylesheet" href="/assets/css/identity.css?v=20261216" />
   </head>
   <body class="cinematic-page gallery-page">
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
+    <header class="site-header masthead">
       <div class="shell header-row">
-        <a class="wordmark" href="/" aria-label="Cork Robotics home"
-          ><img src="/assets/img/logo-nav.png" alt="" width="29" height="32" /><span
-            >Cork Robotics</span
-          ></a
-        >
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="site-nav"
-          hidden
-        >
-          Menu <span aria-hidden="true">+</span>
+        <a class="wordmark" href="/" aria-label="Cork Robotics home"><img src="/assets/img/logo-nav.png" alt="" width="29" height="32" /><span>Cork Robotics</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+          <span>Menu</span><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 8h18M3 16h18"/></svg>
         </button>
         <nav id="site-nav" class="site-nav" aria-label="Main navigation">
           <a href="/#corkbot">Cork V1</a>
@@ -64,22 +55,21 @@
           <a href="/projects">Projects</a>
           <a href="/gallery" aria-current="page">Gallery</a>
           <a href="/downloads">Downloads</a>
-          <a class="nav-launch" href="/launch#signup">Free launch updates <span aria-hidden="true"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span></a>
         </nav>
+        <a class="top-action" href="/launch#signup">Launch updates <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
     </header>
 
     <main id="main" class="shell gallery-page">
       <section class="gallery-hero" aria-labelledby="gallery-heading">
         <div>
-          <p class="eyebrow">Concept gallery · Renders & motion</p>
-          <h1 id="gallery-heading">More ways<br />to move.</h1>
+          <p class="eyebrow">In development</p>
+          <h1 id="gallery-heading">Concept gallery.</h1>
         </div>
         <div class="gallery-intro">
           <a class="text-link" href="/#finishes">Explore the color collection</a>
           <p>
-            A closer look at the Cork V1 core, planned attachments, and the
-            bases that bring them together.
+            Explore the core robot, attachments, and bases.
           </p>
           <a class="text-link" href="/#assembly-film"
             >Watch the three-robot concept film <span aria-hidden="true"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span></a
@@ -88,17 +78,15 @@
       </section>
       <div class="gallery-funding">
         <p>
-          Further development of the planned modules depends on funding. These
-          are design concepts; final features and availability may change.
+          Planned modules depend on funding. Features and availability may change.
         </p>
-        <span>Explore the concepts below</span>
+
       </div>
       <section class="feeder-feature" id="four-axis-gripper" data-motion-feature aria-labelledby="gripper-title">
         <div class="feeder-heading">
-          <h2 id="gripper-title">Four axes.<br />One gripper.</h2>
+          <h2 id="gripper-title">Four-axis gripper.</h2>
           <div class="feeder-copy">
-            <p>The next gripper for Cork V1.</p>
-            <p>Explore the four-axis design in motion.</p>
+            <p>Turn a part as you move it, then place it at a new angle.</p>
           </div>
         </div>
         <figure class="feeder-film">
@@ -121,10 +109,10 @@
       </section>
       <section class="feeder-feature" id="folding-feeder" data-motion-feature aria-labelledby="feeder-title">
         <div class="feeder-heading">
-          <h2 id="feeder-title">Packed flat.<br />Ready to feed.</h2>
+          <h2 id="feeder-title">Folding feeder.</h2>
           <div class="feeder-copy">
-            <p>Unfold. Connect to Cork V1. Start printing.</p>
-            <p>Designed for setup in under a minute. Planned capacities of 50, 100, 250 or 500 sheets, from A4 paper down to 4 × 6-inch cardstock.</p>
+            <p>Designed to pack flat and connect in under a minute.</p>
+            <p>Planned for 50, 100, 250, or 500 sheets, from 4 × 6-inch cards up to A4 paper.</p>
           </div>
         </div>
         <figure class="feeder-film">
@@ -287,7 +275,7 @@
     </main>
     <footer class="site-footer">
       <div class="shell">
-        <div class="footer-monument" aria-hidden="true">Cork Robotics</div>
+
         <div class="footer-top">
           <a class="wordmark" href="/" aria-label="Cork Robotics home"
             ><img

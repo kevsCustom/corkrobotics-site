@@ -20,6 +20,11 @@
     nav.addEventListener("click", (event) => {
       if (event.target.closest("a")) closeMenu();
     });
+    const closeOutside = (event) => {
+      if (!menu.contains(event.target) && !nav.contains(event.target)) closeMenu();
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && nav.classList.contains("is-open")) {
         closeMenu();
@@ -132,6 +137,13 @@
 
   if (!dialog || !film || typeof dialog.showModal !== "function") return;
   const films = {
+    inTouch: {
+      title: "Draw by feel",
+      poster: "/assets/media/corkbot/pressure.webp",
+      original: "/assets/media/corkbot/in-touch.mp4",
+      originalLabel: "Open film",
+      disclosure: "Cork V1 · Product animation · Illustrative timing and sensor graphics",
+    },
     insertCell: {
       title: "Three robots. One workflow.",
       poster: "/assets/media/corkbot/insert-cell-poster.webp",

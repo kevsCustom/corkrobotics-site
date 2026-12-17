@@ -1,0 +1,229 @@
+/* Shared navigation and typography for the product, guides and project library. */
+:root {
+  --paper: #0b0e12;
+  --ink: #f5f7fa;
+  --soft: #141920;
+  --accent: #8cd7ff;
+  --muted: #abb4bf;
+  --line: #ffffff24;
+  --gutter: clamp(24px, 5.55vw, 106px);
+  --section: clamp(72px, 7.2vw, 124px);
+  --nav-height: clamp(74px, 6.1vw, 92px);
+}
+html { scroll-padding-top: calc(var(--nav-height) + 16px) }
+body { min-width: 0 }
+::selection { background: #adedff; color: #101820 }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, video:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.masthead {
+  position: sticky;
+  z-index: 50;
+  top: 0;
+  height: var(--nav-height);
+  min-height: 0;
+  background: #0b0e12f2;
+  border-bottom: 1px solid #ffffff15;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.masthead .header-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+  height: 100%;
+  min-height: 0;
+  max-width: 1632px;
+}
+.masthead .wordmark, .site-footer .wordmark {
+  justify-self: start;
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: -.052em;
+  gap: 11px;
+}
+.masthead .wordmark img, .site-footer .wordmark img { width: 30px; height: 34px }
+.masthead .site-nav {
+  display: flex;
+  color: #c4cad2;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(24px, 2.7vw, 48px);
+}
+.masthead .site-nav a, .masthead .top-action, .masthead .menu-toggle {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  font: 600 14px/1.2 Manrope, sans-serif;
+  letter-spacing: -.015em;
+  text-decoration: none;
+  white-space: nowrap;
+  color: inherit;
+  transition: color .22s, background-color .22s, border-color .22s;
+}
+.masthead .site-nav a:hover, .masthead .site-nav [aria-current] { color: white }
+.masthead .site-nav a::after {
+  content: ""; position: absolute; inset: auto 0 1px; height: 1.5px;
+  background: var(--accent); transform-origin: left; transform: scaleX(0);
+  transition: transform .4s var(--ease);
+}
+.masthead .site-nav a:is(:hover,[aria-current])::after { transform: scaleX(1) }
+.masthead .top-action {
+  gap: 15px; justify-self: end; padding: 0 20px;
+  border: 1px solid #ffffff4a; border-radius: 30px;
+}
+.masthead .top-action .ui-icon { width: 16px; height: 16px; stroke-width: 1.9 }
+.masthead .top-action:hover { background: #ffffff12; border-color: #fff }
+.masthead .menu-toggle:not([hidden]) { display: none }
+.masthead .menu-toggle { border: 0; background: transparent; justify-content: center; width: 44px }
+.masthead .menu-toggle span { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%) }
+.masthead .menu-toggle svg { width: 24px; height: 24px }
+.masthead .menu-toggle[aria-expanded=true] svg { transform: rotate(90deg); color: var(--accent) }
+.site-footer, .cinematic-page .launch-footer { background: #080a0d; padding-block: 44px 30px }
+.site-footer .footer-top { padding: 0 0 26px; border-top: 0 }
+.site-footer .footer-bottom { padding-top: 22px }
+.site-footer .footer-bottom, .site-footer .footer-bottom a, .site-footer .footer-top > a:last-child { font-size: 13px }
+.site-footer .footer-bottom nav { flex-wrap: wrap; gap: 0 24px }
+.site-footer .footer-bottom a:hover, .launch-footer a:hover { color: var(--accent) }
+.cork-analytics-preferences { min-height: 44px }
+.cork-analytics-panel {
+  max-width: 900px; background: #191f26; border: 1px solid #ffffff20;
+  padding: 17px 22px; color: #dae1ea; border-radius: 12px;
+  font: 400 13px/1.55 Manrope,sans-serif;
+  box-shadow: 0 12px 42px #0005;
+}
+.cork-analytics-panel h2 { color: #fff; font: 600 15px/1.4 Manrope,sans-serif; letter-spacing: -.02em }
+.cork-analytics-panel a { color: var(--accent) }
+.cork-analytics-actions button {
+  color: var(--ink); font: 600 13px/1 Manrope,sans-serif; background: transparent;
+  border: 1px solid #ffffff47; border-radius: 28px; padding: 0 17px;
+}
+.cork-analytics-actions button:hover { background: #ffffff14 }
+.cork-analytics-panel :focus-visible,.cork-analytics-preferences:focus-visible { outline-color: var(--accent) }
+@media(min-width: 961px) {
+  .v1-home .cork-analytics-panel {
+    inset: auto auto 20px 20px;
+    max-width: min(460px, 45vw);
+    flex-direction: column; align-items: stretch; gap: 12px;
+  }
+  .v1-home .cork-analytics-actions button { flex: 1 }
+}
+@media(max-width:1050px) {
+  :root { --nav-height: 72px }
+  .masthead { height: auto }
+  .masthead .header-row { min-height: var(--nav-height); grid-template-columns: 1fr auto auto; column-gap: 18px; row-gap: 0 }
+  .masthead .menu-toggle:not([hidden]) { display: inline-flex; grid-area: 1/3; margin-right: -10px }
+  .masthead .top-action { grid-area: 1/2 }
+  .masthead .site-nav { grid-column: 1/-1; padding: 10px 0 22px; gap: 8px 26px; width: 100%; flex-wrap: wrap; justify-content: start }
+  .nav-enhanced .masthead .site-nav { display: none }
+  .nav-enhanced .masthead .is-open {
+    position: absolute; left: 0; width: 100%; top: 100%;
+    padding: 10px var(--gutter) 28px;
+    display: flex; flex-direction: column; gap: 6px; align-items: stretch;
+    max-height: calc(100dvh - var(--nav-height)); overflow: auto;
+    background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 14px 30px #0003;
+  }
+  .masthead .site-nav a { font-size: 17px; min-height: 48px }
+  .masthead .site-nav a::after { background: var(--line) }
+  .masthead .site-nav a[aria-current] { color: var(--accent) }
+}
+@media(max-width: 620px) {
+  :root { --nav-height: 68px; --gutter: clamp(18px, 5.2vw, 28px) }
+  .masthead .header-row { column-gap: 12px }
+  .masthead .wordmark { gap: 8px; font-size: 16px }
+  .masthead .wordmark img { width: 24px; height: 27px }
+  .masthead .top-action { font-size: 12px; padding-inline: 13px; min-height: 39px; gap: 8px }
+  .masthead .top-action .ui-icon { width: 13px }
+  .site-footer .footer-top { flex-wrap: wrap; gap: 12px; align-items: center }
+  .cork-analytics-panel { padding: 16px; gap: 14px }
+  .cork-analytics-actions { width: 100% }
+  .cork-analytics-actions button { padding-inline: 13px; flex: 1 }
+}
+@media(max-width: 380px) {
+  .masthead .header-row { column-gap: 6px }
+  .masthead .top-action { padding-inline: 10px; font-size: 11px }
+  .masthead .top-action .ui-icon { display: none }
+  .masthead .wordmark { font-size: 15px; gap: 6px }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+}
+
+/* Secondary pages retain their individual tools and downloads. */
+.cinematic-page .guide-main, .cinematic-page .launch-hero, .cinematic-page .gallery-hero,
+.cinematic-page .download-hero, .project-index .projects-intro { --page-title: clamp(54px,6.35vw,102px) }
+.cinematic-page .guide-hero h1, .cinematic-page .gallery-hero h1, .cinematic-page .download-hero h1,
+.cinematic-page .launch-hero h1, .project-index .projects-intro h1 {
+  font-weight: 600; font-size: var(--page-title); line-height: 1.06; letter-spacing: -.064em;
+}
+.cinematic-page .gallery-hero, .cinematic-page .download-hero, .project-index .projects-intro { padding-block: clamp(44px,5vw,92px) }
+.cinematic-page .eyebrow { color: var(--accent); font-weight: 600; font-size: 12px; letter-spacing: .105em; text-transform: uppercase }
+.cinematic-page .guide-hero { min-height: 0; padding-block: 32px 60px }
+.cinematic-page .guide-hero .guide-photo img { aspect-ratio: 1.45; object-fit: contain }
+.cinematic-page .guide-hero .guide-intro { font-size: clamp(16px,1.29vw,20px); line-height: 1.62; max-width: 40ch }
+.cinematic-page .workflow-story { top: calc(var(--nav-height) + 36px) }
+.cinematic-page .guide-request { border-color: var(--accent) }
+.cinematic-page .workflow-steps li > span { top: 28px; color: var(--accent) }
+.cinematic-page .workflow-steps li { padding-block: 20px }
+.cinematic-page .workflow-steps h3 { font-size: 24px }
+.cinematic-page .workflow-steps p { margin-top: 7px }
+.cinematic-page .guide-cta .button, .launch-page .email-row .button, .projects-page .project-actions .project-primary {
+  background: var(--accent); border-color: var(--accent); border-radius: 32px; color: #07151f;
+}
+.cinematic-page .guide-cta .button:hover, .launch-page .email-row .button:enabled:hover, .projects-page .project-actions .project-primary:hover { background: #c0ebff }
+.launch-page .email-row .button:disabled { background: #28343f; border-color: #39424a; color: #b9c4cd }
+.launch-page .signup-panel { border: 1px solid var(--line); background: var(--soft); border-radius: 18px }
+.launch-page .signup-panel h2 { max-width: none }
+.launch-page .email-row input { border-radius: 8px }
+.launch-page .signup-panel .confirmation-note { background: #0b1219; border-color: var(--accent) }
+.launch-page :is(.consent-label,.signup-footnote,.confirmation-note) { font-size: 13px }
+.launch-page .faq-section { border-top: 1px solid var(--line) }
+.cinematic-page .gallery-funding { font-size: 14px; padding-block: 18px; margin-bottom: var(--section) }
+.cinematic-page .gallery-intro > a { color: var(--accent); margin-top: 8px }
+.cinematic-page .gallery-intro p { margin-top: 10px }
+.cinematic-page .gallery-image-link, .cinematic-page .feeder-film, .project-hero-image, .project-assembly figure {
+  border-radius: 15px; overflow: hidden;
+}
+.cinematic-page .gallery-grid { gap: 50px 32px }
+.cinematic-page .feeder-feature { scroll-margin-top: 10px }
+.cinematic-page .feeder-heading { margin-bottom: 26px }
+.cinematic-page .feeder-heading h2 { font-size: clamp(32px,4.2vw,64px) }
+.cinematic-page .footer-row { padding-top: 0; border: 0 }
+.cinematic-page .footer-row a, .cinematic-page .footer-row button { font-size: 13px }
+.project-index .projects-intro p { max-width: 40ch }
+.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 56px clamp(20px,2.3vw,40px); padding-bottom: var(--section) }
+.project-grid .project-feature { display: block; padding: 0 }
+.project-grid .project-picture { aspect-ratio: 1; overflow: hidden; background: #141a20; border-radius: 14px }
+.project-grid .project-picture img { height: 100%; object-fit: cover; transition: transform .75s var(--ease) }
+@media (prefers-reduced-motion: no-preference) { .project-grid .project-picture:is(:hover,:focus-visible) img { transform: scale(1.04) } }
+.project-grid h2 { font-size: clamp(25px,2.25vw,38px); margin-top: 24px; letter-spacing: -.045em; font-weight: 600 }
+.project-grid .project-feature-copy > p { font-size: 16px; margin-top: 12px; line-height: 1.5 }
+.project-grid .project-feature-copy .project-meta { color: #a8b6c4; font-size: 13px }
+.project-grid .project-feature-actions { gap: 0 20px; margin-top: 14px; align-items: center }
+.project-grid .project-feature-actions .text-link { margin-top: 0; gap: 10px; font-size: 14px; color: var(--accent); font-weight: 600 }
+.project-grid .project-feature-actions details { font-size: 14px; color: var(--muted) }
+.project-grid .project-feature-actions summary { cursor: pointer; line-height: 44px }
+.project-grid .project-feature-actions details[open] { flex: 1 0 100%; display: block }
+.project-grid .project-feature-actions details a { margin-right: 14px }
+@media(max-width:1000px) {
+  .project-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .cinematic-page .guide-hero .guide-photo img { aspect-ratio: 1.1 }
+}
+@media(max-width:760px) {
+  .cinematic-page .gallery-hero, .cinematic-page .download-hero, .project-index .projects-intro { gap: 24px; padding-block: 42px }
+  .cinematic-page .workflow-story { position: static }
+  .cinematic-page .guide-hero .guide-photo img { aspect-ratio: 1.47 }
+  .cinematic-page .gallery-hero h1, .cinematic-page .download-hero h1, .project-index .projects-intro h1, .cinematic-page .guide-hero h1, .cinematic-page .launch-hero h1 { font-size: clamp(39px,11vw,68px) }
+  .cinematic-page .gallery-grid { gap: 38px }
+  .launch-page .signup-panel { order: 1; padding: 24px 20px; scroll-margin-top: 0 }
+  .launch-page .hero-figure { order: 2 }
+}
+@media(max-width:620px) {
+  .project-grid { grid-template-columns: 1fr; gap: 42px }
+  .cinematic-page .footer-row nav { gap: 0 18px }
+  .project-grid h2 { margin-top: 18px }
+}
