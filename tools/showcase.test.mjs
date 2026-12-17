@@ -96,7 +96,9 @@ test('scroll starts each scene without a tap, loading only visible video', async
     assert.equal(pause.hidden, true);
     video.seen(true, .08);
     if (!video.loop) assert.equal(video.src, undefined);
-    video.seen(true, .46);
+    video.seen(true, .64);
+    if (!video.loop) assert.equal(video.src, undefined);
+    video.seen(true, .75);
     await flush();
     assert.equal(video.src, id + '.mp4');
     assert.equal(video.paused, false);

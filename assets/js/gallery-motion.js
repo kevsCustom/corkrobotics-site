@@ -25,6 +25,8 @@
     const intro = video.dataset.intro;
     const finished = video.poster;
     const waitForView = Boolean(intro) || (phoneSource && !video.loop);
+    // Keep short actions from finishing below the section the visitor is reading.
+    const startRatio = .72;
     let entered = !waitForView, started = false;
     const stage = (running, complete = false) => {
       if (!intro) return;
@@ -154,14 +156,15 @@
         visible = entry.isIntersecting;
         if (visible && !entered) {
           const ratio = entry.intersectionRatio ?? 1;
-          const fillsScreen = entry.rootBounds && entry.intersectionRect.height >= entry.rootBounds.height * .65;
-          entered = ratio >= .33 || fillsScreen;
+          const fillsScreen = entry.rootBounds && entry.intersectionRect.height >= entry.rootBounds.height * .6;
+          entered = ratio >= startRatio || fillsScreen;
         }
         sync();
-      }, {threshold: waitForView ? [0, .33, .55, .65] : [0, .25]}).observe(video);
+      }, {threshold: waitForView ? [0, .25, .4, .5, .6, startRatio] : [0, .25]}).observe(video);
     } else {
       visible = true;
       blocked = true; // Browsers without visibility observation use explicit play.
+      update();
     }
     const preferencesChanged = () => { manualPlay = false; prepare(); sync(); };
     reduced.addEventListener('change', preferencesChanged);
