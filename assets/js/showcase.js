@@ -1,25 +1,5 @@
-/* Select a plot without preloading the other videos. Each has a usable poster. */
+/* The navigation and feeder have no dependency on media playback. */
 (() => {
-  const picker = document.querySelector('.plot-picker');
-  const options = [...picker.querySelectorAll('button')];
-  const select = choice => {
-    // Pause the old video before starting the selected one in the same tap.
-    for (const option of [...options.filter(o => o !== choice), choice]) {
-      const shown = option === choice;
-      const stage = document.getElementById(option.getAttribute('aria-controls'));
-      const reel = stage.querySelector('video');
-      if (shown && !reel.poster) reel.poster = reel.dataset.poster;
-      if (stage.hidden === shown) {
-        stage.hidden = !shown;
-        // Cancel any pending play before the next visibility observation.
-        reel.dispatchEvent(new Event('plotchange'));
-      }
-      option.setAttribute('aria-pressed', String(shown));
-    }
-  };
-  options.forEach(option => option.addEventListener('click', () => select(option)));
-  picker.hidden = false;
-
   // Keep one launch action in the opening view on phones.
   const heroAction = document.querySelector('.opening .action');
   const masthead = document.querySelector('.masthead');
@@ -28,16 +8,6 @@
       masthead.classList.toggle('show-launch', entry.boundingClientRect.bottom <= 60);
     }, {rootMargin: '-60px 0px 0px 0px'});
     header.observe(heroAction);
-  }
-
-  const details = [...document.querySelectorAll('.steps details')];
-  const images = document.querySelectorAll('[data-detail]');
-  for (const step of details) {
-    step.addEventListener('toggle', () => {
-      if (!step.open) return;
-      for (const other of details) if (other !== step) other.open = false;
-      for (const image of images) image.hidden = image.dataset.detail !== step.dataset.picture;
-    });
   }
 
   // Echo the opening plot on the sheet coming through the rollers.
@@ -73,7 +43,7 @@
     }
   }, {threshold: [0,.32]});
   tray?.classList.add('waiting');
-  document.querySelectorAll('.mechanism, .finish-stage, .feed-tray').forEach(el => reveal.observe(el));
+  document.querySelectorAll('.finish-stage, .feed-tray').forEach(el => reveal.observe(el));
   // A keyboard visitor can go directly to the invitation without a moving target.
   tray?.addEventListener?.('focusin', () => {
     reveal.unobserve(tray);

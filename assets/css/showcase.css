@@ -57,16 +57,6 @@
 .explore svg { width: 18px; height: 22px; color: var(--accent); transition: transform .3s }
 .explore:hover svg { transform: translateY(4px) }
 .plot { display: contents }
-.tap-play {
-  position: absolute; bottom: 18%; right: 25%; z-index: 2;
-  min-height: 46px; padding: 0 20px; font: 600 14px/1.3 Manrope, sans-serif;
-  color: var(--ink); background: #0b121be8; border: 1px solid #bfe5ff88;
-  border-radius: 30px; cursor: pointer;
-}
-.tap-play::before { content: ""; display: inline-block; margin-right: 10px; border-block: 6px solid transparent; border-left: 9px solid var(--accent) }
-@media(max-width:960px) {
-  .tap-play { position: relative; grid-area: 2/1/3/-1; justify-self: center; align-self: center; inset: auto }
-}
 .plot .feeder-video {
   position: absolute; z-index: -1; pointer-events: none;
   width: min(77%, 121svh); max-width: none; height: auto; aspect-ratio: 1.4;
@@ -75,34 +65,19 @@
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
-.plot:not(#plot-bloom) .feeder-video { width: min(65%, 93svh); right: -3%; top: 46%; mask-image: linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(transparent,#000 19%,#000 94%,transparent) }
 .plot figcaption { position: relative; z-index: 1; grid-area: 2/2; justify-self: end; align-self: center; padding: 0; margin: 0 }
 .v1-home .round-control {
   border-radius: 50%; min-height: 44px; width: 44px; height: 44px;
   border: 1px solid #ffffff4a; color: #f4f8ff; padding: 0; display: grid; place-items: center;
-  background: #0c12182e; transition: background .25s, border-color .25s;
+  background: #0c1218a6; transition: background .25s, border-color .25s;
 }
+.v1-home .round-control[hidden], .v1-home .feeder-error[hidden] { display: none }
+.v1-home [data-play-needed] .round-control { color: var(--paper); background: var(--accent) }
 .v1-home .round-control:hover { background: #ffffff21; border-color: #fff }
 .round-control svg { width: 18px; height: 18px; stroke-width: 2.6 }
 .round-control [data-motion-label], .finish-options legend, .finish-option .finish-chip > span:not(.finish-dot) {
   display: block; position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap;
 }
-.plot-picker { grid-area: 2/2; align-self: center; justify-self: end; display: flex; margin-right: clamp(76px,6vw,108px); gap: clamp(22px,2.3vw,38px) }
-.plot-picker button {
-  background: none; padding: 0; display: flex; align-items: center; gap: 10px;
-  min-height: 48px; transition: color .3s; position: relative;
-  font: 600 clamp(13px,.98vw,16px)/1.3 Manrope,sans-serif; color: var(--muted);
-}
-.plot-picker button:hover { color: white }
-.plot-picker button[aria-pressed=true] { color: var(--ink) }
-.plot-picker button[aria-pressed=true] svg { color: var(--accent) }
-.plot-picker button::after {
-  content: ""; position: absolute; inset: auto 0 -3px; height: 2px; background: var(--accent);
-  transform: scaleX(0); transition: transform .5s var(--sweep); transform-origin: left;
-}
-.plot-picker button[aria-pressed=true]::after { transform: scaleX(1) }
-.plot-picker svg { width: 23px; height: 23px }
-.plot-picker button:first-child svg { stroke-width: 1.2 }
 .plot .feeder-error { display: inline-flex; align-items: center; max-width: 66px; font-size: 12px; padding: 0 }
 @media (prefers-reduced-motion:no-preference) {
   .hero-message > * { animation: enter-copy .8s var(--sweep) backwards }
@@ -119,7 +94,7 @@
 @media (max-width: 960px) {
   .showcase {
     height: auto; min-height: min(112vw,calc(100svh - var(--nav-height)));
-    grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(0,1fr); grid-template-rows: auto 1fr;
     padding-top: 54px; padding-bottom: 38px;
   }
   .hero-message { grid-area: 1/1/2/-1; text-align: center; padding: 0; justify-self: center }
@@ -128,14 +103,12 @@
   .hero-message h1 { margin: 12px 0 0; font-size: clamp(74px,11.5vw,100px) }
   .hero-lead { margin: 14px auto 26px; max-width: 36ch; font-size: 19px }
   .hero-actions { justify-content: center }
-  .showcase .plot .feeder-video, .showcase .plot:not(#plot-bloom) .feeder-video {
+  .showcase .plot .feeder-video {
     grid-area: 2/1/3/-1; align-self: center; justify-self: center; position: relative;
     top: auto; right: auto; transform: none; width: min(116%, 760px);
     margin: -5% -8% -3%; min-width: 0;
   }
-  .showcase .plot:not(#plot-bloom) .feeder-video { width: min(100%,674px); margin: 2% 0 1.425% }
-  .plot-picker { grid-area: 3/1; margin: 0; justify-self: center; gap: 28px }
-  .plot figcaption { grid-area: 3/2 }
+  .plot figcaption { grid-area: 2/1/3/-1; align-self: end }
   .explore { display: none }
 }
 @media(max-width:620px) {
@@ -144,7 +117,7 @@
   .v1-home .masthead .menu-toggle { justify-self: end }
   .showcase {
     min-height: 0; padding-top: clamp(24px,4.5svh,42px); padding-bottom: 26px;
-    row-gap: 8px; grid-template-columns: minmax(0,1fr) 46px;
+    row-gap: 8px;
   }
   .hero-message h1 { font-size: clamp(60px,17vw,86px); margin-top: 9px; letter-spacing: -.071em }
   .hero-message .kicker { font-size: 11px; letter-spacing: .13em }
@@ -154,21 +127,14 @@
   .watch { font-size: 14px; gap: 8px }
   .watch span { width: 30px; height: 30px }
   .showcase .plot .feeder-video { width: min(122%, 63svh); margin: -4% -11% -3% }
-  .showcase .plot:not(#plot-bloom) .feeder-video { width: min(108%, 56svh); margin: 1% -4% 2% }
-  .plot-picker { gap: clamp(12px,4.7vw,24px); justify-self: start; align-self: center }
-  .plot-picker button::after { bottom: 0 }
-  .plot-picker button { min-height: 44px; font-size: clamp(12px,3.35vw,14px); line-height: 1.4 }
-  .plot-picker svg { display: none }
   .showcase .round-control { margin-right: 1px }
 }
 @media(max-width:370px) {
   .hero-actions { gap: 13px }
   .hero-message .watch, .hero-message .action { font-size: 13px; gap: 7px }
   .hero-message .action { padding: 0 14px }
-  .plot-picker { gap: 12px }
-  .plot-picker button { font-size: 12px }
 }
-/* Keep the mechanism in view while comparing the four features. */
+/* The illustration runs as it scrolls into view. */
 .machine { background: #11161c; border-block: 1px solid #ffffff0d }
 .machine-inside,.finish-section .finish-layout,.making {
   display: grid; grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr);
@@ -176,33 +142,22 @@
 }
 .machine-inside, .finish-section, .making { padding-block: var(--section) }
 .mechanism {
-  grid-area: 1/1; aspect-ratio: 1.22; overflow: hidden; background: #1a222b;
+  grid-area: 1/1; aspect-ratio: 1.4; overflow: hidden; background: #1a222b;
   position: relative; border-radius: 16px; isolation: isolate;
 }
-.mechanism img { height: 100%; object-fit: cover; object-position: 55% 50% }
-.mechanism [data-detail=scan], .mechanism [data-detail=preview] { object-position: 72% 50% }
-.mechanism [data-detail=feedback] { object-position: 93% 50% }
+.mechanism video { display: block; aspect-ratio: 1.4; width: 100%; height: auto }
+.mechanism figcaption, .dimension-scene figcaption { position: absolute; bottom: 12px; right: 12px }
+.mechanism .feeder-error { font-size: 14px; color: var(--accent) }
 .how-copy { grid-area: 1/2 }
-.steps { margin: clamp(24px, 3vw, 56px) 0 22px; border-top: 1px solid var(--line) }
-.steps details { border-bottom: 1px solid var(--line) }
-.steps summary, .prototype-proof summary {
+.prototype-proof summary {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   cursor: pointer; list-style: none; color: #c7cdd4;
 }
-.steps summary { min-height: 66px; font-size: clamp(18px, 1.48vw, 25px); font-weight: 600; letter-spacing: -.034em }
-.steps summary::-webkit-details-marker, .prototype-proof summary::-webkit-details-marker { display: none }
-.steps summary::after {
-  content: ""; width: 16px; height: 16px; flex: none;
-  background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
-    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
-  transition: transform .28s var(--sweep);
-}
-.steps [open] summary, .steps summary:hover { color: white }
-.steps [open] summary::after { color: var(--accent); transform: rotate(180deg); background-size: 100% 1.5px, 1.5px 0 }
-.steps p, .spec-copy h2 + p, .feature-story > p:not(.kicker) {
+.prototype-proof summary::-webkit-details-marker { display: none }
+.process, .spec-copy h2 + p, .feature-story > p:not(.kicker) {
   color: var(--muted); max-width: 45ch; font-size: clamp(16px,1.18vw,20px); line-height: 1.65; letter-spacing: -.01em;
 }
-.steps p { padding-bottom: 26px; max-width: 42ch }
+.process { margin-block: 24px 16px; max-width: 39ch }
 .line-link { gap: 16px; color: var(--accent) }
 .line-link:hover svg { transform: translateX(4px) }
 .finish-section { scroll-margin-top: 0 }
@@ -236,25 +191,23 @@
 .dimensions dd small { font-size: .54em; letter-spacing: 0 }
 .spec-copy .dimension-note { margin-top: 13px }
 .prototype-proof { grid-column: 1/-1; margin-top: 8px }
-.prototype-proof summary, .use-details summary { min-height: 44px; font-size: 15px; font-weight: 550; color: var(--accent); justify-content: start; gap: 12px }
-.prototype-proof summary span, .use-details summary span { font-size: 22px; transition: transform .25s }
-.prototype-proof[open] summary span, .use-details[open] summary span { transform: rotate(45deg) }
+.prototype-proof summary { min-height: 44px; font-size: 15px; font-weight: 550; color: var(--accent); justify-content: start; gap: 12px }
+.prototype-proof summary span { font-size: 22px; transition: transform .25s }
+.prototype-proof[open] summary span { transform: rotate(45deg) }
 .prototype-proof .core-image { max-width: 840px; margin: 22px auto 0; border-radius: 16px }
 .product-view-controls button { border-radius: 24px }
 .dimension-scene, .placement { position: relative; margin: 0 }
-.dimension-scene { align-self: start; width: 113%; aspect-ratio: 5/3; margin-left: -3.5% }
+.dimension-scene { align-self: center; width: 104%; aspect-ratio: 5/3; margin-left: 0 }
 .dimension-scene .feeder-video, .placement video, .landing-proof {
   display: block; position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; background: transparent;
 }
 .dimension-scene video {
-  mask-image: linear-gradient(90deg,transparent,#000 11%,#000 98%,transparent), linear-gradient(#000 82%,transparent);
+  mask-image: linear-gradient(90deg,transparent,#000 9%,#000 92%,transparent), linear-gradient(transparent,#000 9%,#000 91%,transparent);
   mask-composite: intersect;
 }
 .dimension-scene figcaption, .placing-scene figcaption, .feed-legend {
   display: flex; align-items: center; gap: 14px; font-size: 14px; letter-spacing: -.01em; color: var(--muted);
 }
-.dimension-scene figcaption { position: absolute; left: 11.5%; top: 74% }
-.text-measure { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 .placing-scene .feeder-error, .dimension-scene .feeder-error { padding: 0; color: var(--accent) }
 
 /* The sheet and its zoom control share the projection of the final CAD frame. */
@@ -303,11 +256,6 @@
 .placing-scene figcaption svg, .feed-legend svg, .gallery-link svg { width: 15px; height: 15px }
 .feature-story { align-self: center; max-width: 460px }
 .feature-story > p:not(.kicker) { margin-block: 22px 16px }
-.use-details { margin-top: 24px; padding-top: 10px; border-top: 1px solid var(--line) }
-.use-details summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; color: var(--muted) }
-.use-details summary::-webkit-details-marker { display: none }
-.use-links { display: grid; padding-top: 8px }
-.use-links .line-link { min-height: 48px; justify-content: space-between; font-size: 16px }
 .related-films { display: flex; flex-wrap: wrap; gap: 14px clamp(24px,3.2vw,54px); align-items: center; padding-top: 24px; border-top: 1px solid var(--line) }
 .gallery-link { color: var(--muted); font-size: 14px; margin-right: auto }
 .caveat { margin-top: 14px; line-height: 1.5 }
@@ -354,9 +302,7 @@
 .letter .idea { gap: 12px }
 .pen-lines { position: absolute; color: #2176b0; width: 45%; height: auto; right: -20%; top: 12%; z-index: -1; fill: none; stroke: currentColor; stroke-width: .75 }
 @media (prefers-reduced-motion:no-preference) {
-  .mechanism.in-view, .finish-stage.in-view { animation: enter-copy .7s var(--sweep) both }
-  .mechanism img { animation: focus-in .58s var(--sweep) both }
-  .steps details[open] p { animation: enter-copy .38s var(--sweep) }
+  .finish-stage.in-view { animation: enter-copy .7s var(--sweep) both }
   .placing-scene[data-complete] .landing-proof { transition: opacity .2s linear }
   .spec-open { transition: box-shadow .28s ease }
   .feed-tray { --travel: 1.65s cubic-bezier(.36,.04,.22,1) both }
@@ -374,7 +320,6 @@
     79% { background-position: 0 0,0 234px }
     100% { background-position: 0 0,0 240px }
   }
-  @keyframes focus-in { from { opacity: .55; transform: scale(1.045) } to { opacity: 1; transform: none } }
 }
 @media(max-width:1050px) {
   .machine-inside, .finish-section .finish-layout, .making { gap: 44px }
@@ -388,8 +333,9 @@
   .how-copy { display: contents }
   .how-copy .kicker { grid-row: 1 }
   .how-copy h2 { grid-row: 2; margin-top: -22px }
-  .mechanism { grid-row: 3; aspect-ratio: 1.65 }
-  .steps { margin: -10px 0 -22px }
+  .mechanism { grid-row: 3 }
+  .process { margin: -10px 0 -24px; max-width: 50ch }
+  .how-copy .line-link { justify-self: start }
   .finish-section .finish-panel { grid-row: 1 }
   .finish-panel .finish-selected { margin-top: 24px }
   .finish-panel .finish-options { gap: 3px; margin: 13px 0 10px }
@@ -401,8 +347,8 @@
   .spec-copy br, .feature-story br { display: none }
   .dimensions { gap: 10vw }
   .dimension-scene { width: calc(100% + var(--gutter) * 2); margin: 24px calc(-1 * var(--gutter)) 0 }
-  .dimension-scene video { mask-image: linear-gradient(transparent,#000 9%,#000 80%,transparent) }
-  .dimension-scene figcaption { left: 11.5%; top: 74% }
+  .dimension-scene video { mask-image: linear-gradient(transparent,#000 9%,#000 92%,transparent) }
+  .dimension-scene figcaption { bottom: 0; right: var(--gutter) }
   .feature-story { grid-row: 1; max-width: 52ch }
   .placing-scene { width: min(100%,610px); justify-self: center }
   .making { row-gap: 20px }
@@ -412,7 +358,6 @@
   .feature-story > p:not(.kicker) { grid-row: 3; margin: 0; max-width: 46ch }
   .placing-scene { grid-row: 4 }
   .feature-story > .line-link { display: none }
-  .use-details { margin-top: 0; padding-top: 6px }
   .finish-section .finish-layout { row-gap: 22px }
   .finish-section { padding-bottom: 0 }
   .spec-copy { padding-top: var(--section) }
@@ -423,7 +368,6 @@
   .related-films { align-items: flex-start; flex-direction: column; gap: 6px }
   .dimensions dd { font-size: clamp(20px,5.8vw,26px) }
   .dimensions dt, .spec-copy .dimension-note, .caveat { font-size: 12px }
-  .steps summary { min-height: 61px }
   .placement { margin-inline: calc(-1 * var(--gutter)) }
   .feed-legend, .dimension-scene figcaption, .placing-scene figcaption { font-size: 13px; gap: 10px }
   .placing-scene figcaption { margin-top: 8px; gap: 0 14px }
@@ -432,12 +376,8 @@
   .dimensions, .spec-copy .dimension-note { margin-top: 12px }
   .spec-copy h2 + p { margin-bottom: 18px }
   .dimension-scene { margin-top: 12px }
-  .dimension-scene figcaption { top: auto; left: var(--gutter); bottom: 1% }
   .prototype-proof { margin-top: 14px }
-  .placing-scene[data-play-needed] .round-control, .dimension-scene[data-play-needed] .round-control {
-    background: var(--accent); color: var(--paper);
-  }
-  .feature-story > p:not(.kicker), .spec-copy h2 + p, .steps details p { line-height: 1.6; text-wrap: pretty }
+  .feature-story > p:not(.kicker), .spec-copy h2 + p, .process { line-height: 1.6; text-wrap: pretty }
   .future .related-films { gap: 8px }
   .dispatch { padding-top: 42px }
   .letter { padding: 48px 16px 64px }
@@ -451,4 +391,25 @@
   .finish-option .finish-dot { width: 30px; height: 30px }
   .v1-home :where(main, .film-dialog) h2 { font-size: clamp(36px,8vw,46px) }
   .v1-home .film-dialog h2 { font-size: 18px }
+}
+
+/* Applications are destinations, visible even without scripts. */
+.applications { border-top: 1px solid var(--line); padding-block: var(--section); background: #10151b }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px,2.1vw,36px); margin-top: clamp(28px,3.5vw,60px) }
+.fields a { display: block; text-decoration: none; color: var(--ink) }
+.fields img { width: 100%; aspect-ratio: 1.5; height: auto; object-fit: cover; border-radius: 13px }
+.fields img[src$="motion-field.webp"] { object-position: 88% center }
+.fields span { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 48px; margin-top: 10px;
+  font-size: clamp(19px,1.85vw,30px); line-height: 1.25; font-weight: 600; letter-spacing: -.04em }
+.fields svg { color: var(--accent); width: .85em; height: .85em; flex: none }
+.fields a:is(:hover,:focus-visible) { color: var(--accent) }
+@media (prefers-reduced-motion:no-preference) {
+  .fields svg { transition: transform .24s var(--sweep) }
+  .fields a:is(:hover,:focus-visible) svg { transform: translate(2px,-2px) }
+}
+@media (max-width:760px) {
+  .fields { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--line) }
+  .fields a { display: grid; grid-template-columns: 27% 1fr; align-items: center; gap: 5%; padding-block: 18px; border-bottom: 1px solid var(--line) }
+  .fields img { aspect-ratio: 1.2; border-radius: 8px }
+  .fields span { margin-top: 0; font-size: clamp(17px,4.6vw,24px) }
 }

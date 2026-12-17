@@ -12,7 +12,6 @@
     const connection = navigator.connection;
     const compact = window.matchMedia('(max-width: 760px), (max-height: 500px) and (pointer: coarse)');
     const phoneSource = video.dataset.mobileSrc;
-    const playHint = feature.querySelector('.tap-play');
     let visible = false, active = true, manualPlay = false, manualPause = false;
     let blocked = false, failed = false, pending = false, generation = 0;
     let retried = false, startupTimer;
@@ -25,7 +24,8 @@
     // Their static posters show the completed action, including the readable specs.
     const intro = video.dataset.intro;
     const finished = video.poster;
-    let entered = !intro, started = false;
+    const waitForView = Boolean(intro) || (phoneSource && !video.loop);
+    let entered = !waitForView, started = false;
     const stage = (running, complete = false) => {
       if (!intro) return;
       feature.toggleAttribute('data-running', running);
@@ -39,8 +39,8 @@
       (manualPlay || (entered && !manualPause && !blocked && !reduced.matches && !constrained()));
     const update = () => {
       const playing = !video.paused;
-      if (playHint) playHint.hidden = playing || failed || video.ended ||
-        !(blocked || reduced.matches || constrained());
+      // A play triangle before autoplay starts looks like a required tap.
+      button.hidden = failed || !(playing || started || manualPause || blocked || reduced.matches || constrained());
       feature.toggleAttribute?.('data-play-needed', !playing && !failed && !video.ended &&
         (blocked || reduced.matches || constrained()));
       label.textContent = playing ? 'Pause animation' : video.ended ? 'Replay animation' : 'Play animation';
@@ -104,7 +104,6 @@
       });
     };
     const sync = () => allowed() ? start() : stop();
-    button.hidden = false;
     video.defaultMuted = video.muted = true;
     video.playsInline = true;
     video.addEventListener('play', update);
@@ -116,22 +115,9 @@
       manualPlay = false;
       update();
     });
-    video.addEventListener('plotchange', () => {
-      if (feature.hidden) {
-        visible = false;
-        stop();
-        return;
-      }
-      if (video.ended) manualPause = false;
-      // Keep play() inside the picker's tap, before the next observer callback.
-      const bounds = video.getBoundingClientRect?.();
-      if (bounds) visible = bounds.height > 0 && bounds.bottom > 0 && bounds.top < window.innerHeight;
-      if (!reduced.matches && !constrained()) blocked = false;
-      sync();
-    });
     video.addEventListener('error', () => {
       // A failed initial request can be reported as NETWORK or SRC_NOT_SUPPORTED.
-      // Try once. Leaving the page, switching drawings or pausing cancels the timer.
+      // Try once. Leaving the page or pausing cancels the timer.
       if (failed) return;
       if (!retried && [2, 3, 4].includes(video.error?.code) && video.getAttribute('src')) {
         retried = true;
@@ -160,7 +146,6 @@
       sync();
     };
     button.addEventListener('click', toggle);
-    playHint?.addEventListener('click', toggle);
     prepare();
     update();
     if ('IntersectionObserver' in window) {
@@ -170,10 +155,10 @@
         if (visible && !entered) {
           const ratio = entry.intersectionRatio ?? 1;
           const fillsScreen = entry.rootBounds && entry.intersectionRect.height >= entry.rootBounds.height * .65;
-          entered = ratio >= .42 || fillsScreen;
+          entered = ratio >= .33 || fillsScreen;
         }
         sync();
-      }, {threshold: intro ? [0, .15, .25, .33, .42, .55] : [0, .25]}).observe(video);
+      }, {threshold: waitForView ? [0, .33, .55, .65] : [0, .25]}).observe(video);
     } else {
       visible = true;
       blocked = true; // Browsers without visibility observation use explicit play.
