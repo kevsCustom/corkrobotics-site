@@ -140,7 +140,7 @@
 }
 @media(max-width:620px) {
   .v1-home { --nav-height: 60px; --section: clamp(48px,13vw,62px) }
-  .v1-home .masthead:not(.show-launch) .top-action { display: none }
+  .v1-home .masthead:not(.show-launch) .menu-toggle[aria-expanded=false] ~ .top-action { display: none }
   .v1-home .masthead .menu-toggle { justify-self: end }
   .showcase {
     min-height: 0; padding-top: clamp(24px,4.5svh,42px); padding-bottom: 26px;
@@ -444,7 +444,7 @@
   .letter .kicker { font-size: 11px; letter-spacing: .07em; text-wrap: balance }
   .letter h2 + p { margin-block: 12px 22px; text-wrap: balance }
   .letter .hero-actions { flex-direction: column; gap: 10px }
-  .pen-lines { top: auto; right: -26%; bottom: -32%; width: 82% }
+  .pen-lines { top: auto; right: -26%; bottom: -39%; width: 82% }
   .finish-panel .finish-options { gap: 0; justify-content: flex-start }
   .finish-panel .finish-option { flex-basis: min(44px,14.28%); display: grid; place-items: center }
   .finish-panel .finish-chip { width: min(44px,12vw); height: min(44px,12vw); min-width: 0; min-height: 38px }

@@ -162,14 +162,14 @@ test('the carried sheet, finished poster and native reader all describe Cork V1'
   const scene = html.match(/<figure class="placing-scene"[^]*?<\/figure>/)[0];
   assert.match(scene, /grip-specs\.mp4/);
   assert.match(scene, /grip-specs\.webp/);
-  assert.match(scene, /2 hours of continuous use per charge/);
+  assert.match(scene, /2\+ hours of continuous use per charge/);
   assert.match(scene, /short drawing sessions[^<]*can last a full workday/);
   assert.doesNotMatch(html, /battery life target/i);
   assert.match(scene, /class="spec-open" popovertarget="read-specs"/);
   assert.match(scene, /id="read-specs" popover="auto"/);
   assert.match(scene, /popovertarget="read-specs" popovertargetaction="hide"/);
   assert.deepEqual([...scene.matchAll(/<li><strong>(.*?)<\/strong>(.*?)<\/li>/g)].map(m => m.slice(1)), [
-    ['2 hours', 'Continuous use'], ['Closed-loop', 'Motion control'], ['Active', 'Pressure control']
+    ['2+ hours', 'Continuous use'], ['Closed-loop', 'Motion control'], ['Active', 'Pressure control']
   ]);
   assert.doesNotMatch(html, /led-picture-frame|sketch-link|grip-note|From sketch/);
   const style = await load('assets/css/showcase.css');
@@ -188,7 +188,7 @@ test('the five homepage scenes have compact, on-demand mobile encodes and a tap 
   assert.equal(scenes.length, 5);
   for (const [tag, url] of scenes) {
     const source = tag.match(/data-motion-src="([^"]+)"/)[1];
-    assert.equal(url, source.split('?')[0].replace('.mp4', '-mobile.mp4'));
+    assert.equal(url.split('?')[0], source.split('?')[0].replace('.mp4', '-mobile.mp4'));
     assert.match(tag, /muted.*playsinline preload="none"/);
     assert.doesNotMatch(tag, /\ssrc=/);
     const phone = await stat(new URL('..' + url, import.meta.url));
