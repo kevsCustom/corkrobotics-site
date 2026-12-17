@@ -40,18 +40,18 @@
     <script type="application/ld+json">
       {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://corkrobotics.com/#organization","name":"Cork Robotics","url":"https://corkrobotics.com/","logo":"https://corkrobotics.com/assets/img/logo.png","sameAs":["https://www.youtube.com/@CorkRobotics","https://www.instagram.com/corkrobotics/","https://www.reddit.com/user/CorkRobotics/"]},{"@type":"WebSite","@id":"https://corkrobotics.com/#website","url":"https://corkrobotics.com/","name":"Cork Robotics","publisher":{"@id":"https://corkrobotics.com/#organization"}}]}
     </script>
-    <link rel="stylesheet" href="/assets/css/analytics.css?v=20261011" />
+    <link rel="stylesheet" href="/assets/css/analytics.css?v=20261216-phone" />
     <script src="/assets/js/analytics-config.js?v=20261011" defer></script>
-    <script src="/assets/js/analytics.js?v=20261105-projects" defer></script>
+    <script src="/assets/js/analytics.js?v=20261216-phone" defer></script>
     <link rel="stylesheet" href="/assets/css/design.css?v=20261024-icons" />
     <link rel="stylesheet" href="/assets/css/colorways.css?v=20261026-mask-r6" />
     <link rel="stylesheet" href="/assets/css/feeder.css?v=20261028-home" />
-    <script src="/assets/js/gallery-motion.js?v=20261216-release" defer></script>
+    <script src="/assets/js/gallery-motion.js?v=20261216-phone" defer></script>
     <script src="/assets/js/colorways.js?v=20261216" defer></script>
     <script src="/assets/js/design.js?v=20261024-cork-v1" defer></script>
-    <link rel="stylesheet" href="/assets/css/identity.css?v=20261216" />
-    <link rel="stylesheet" href="/assets/css/showcase.css?v=20261216-release" />
-    <script src="/assets/js/showcase.js?v=20261216-sky" defer></script>
+    <link rel="stylesheet" href="/assets/css/identity.css?v=20261216-phone" />
+    <link rel="stylesheet" href="/assets/css/showcase.css?v=20261216-phone" />
+    <script src="/assets/js/showcase.js?v=20261216-phone" defer></script>
   </head>
   <body class="v1-home">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -78,7 +78,7 @@
           <div class="hero-message">
             <p class="kicker">Portable drawing robot</p>
             <h1 id="hero-title">Cork V1<span>.</span></h1>
-            <p class="hero-lead">Draw your designs on paper, cards, and packaging with a real pen.</p>
+            <p class="hero-lead">Draw on paper, cards, and packaging with a real pen.</p>
             <div class="hero-actions">
               <a class="action" href="/launch#signup">Get launch updates <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
               <a class="watch" href="/assets/media/corkbot/in-touch.mp4" data-film="inTouch"><span><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M7 4.5 19 12 7 19.5Z"/></svg></span>Watch film</a>
@@ -86,7 +86,8 @@
           </div>
           <figure class="plot" id="plot-bloom" data-motion-feature aria-label="Geometry animation">
             <video id="reel-bloom" class="feeder-video" width="1400" height="1000" muted loop playsinline preload="none"
-              poster="/assets/media/corkbot/bloom.webp" data-motion-src="/assets/media/corkbot/bloom.mp4" aria-label="Cork V1 tracing a pale blue rosette on graphite paper"></video>
+              poster="/assets/media/corkbot/bloom.webp" data-motion-src="/assets/media/corkbot/bloom.mp4" data-mobile-src="/assets/media/corkbot/bloom-mobile.mp4" aria-label="Cork V1 tracing a pale blue rosette on graphite paper"></video>
+            <button type="button" class="tap-play" hidden>Play drawing</button>
             <figcaption>
               <button class="feeder-toggle round-control" type="button" aria-controls="reel-bloom" hidden>
                 <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path data-motion-icon d="m8 5 11 7-11 7Z" /></svg>
@@ -97,7 +98,8 @@
           </figure>
           <figure class="plot" id="plot-hello" data-motion-feature aria-label="Handwriting animation" hidden>
             <video id="reel-hello" class="feeder-video" width="1400" height="1000" muted playsinline preload="none"
-              data-poster="/assets/media/corkbot/hello.webp" data-motion-src="/assets/media/corkbot/hello.mp4" aria-label="Cork V1 writing Hello in flowing blue script"></video>
+              data-poster="/assets/media/corkbot/hello.webp" data-motion-src="/assets/media/corkbot/hello.mp4" data-mobile-src="/assets/media/corkbot/hello-mobile.mp4" aria-label="Cork V1 writing Hello in flowing blue script"></video>
+            <button type="button" class="tap-play" hidden>Play drawing</button>
             <figcaption>
               <button class="feeder-toggle round-control" type="button" aria-controls="reel-hello" hidden>
                 <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path data-motion-icon d="m8 5 11 7-11 7Z" /></svg>
@@ -108,7 +110,8 @@
           </figure>
           <figure class="plot" id="plot-pacific" data-motion-feature aria-label="Illustration animation" hidden>
             <video id="reel-pacific" class="feeder-video" width="1400" height="1000" muted playsinline preload="none"
-              data-poster="/assets/media/corkbot/pacific.webp" data-motion-src="/assets/media/corkbot/pacific.mp4" aria-label="A close-up of the pen drawing waves below a sailboat"></video>
+              data-poster="/assets/media/corkbot/pacific.webp" data-motion-src="/assets/media/corkbot/pacific.mp4" data-mobile-src="/assets/media/corkbot/pacific-mobile.mp4" aria-label="A close-up of the pen drawing waves below a sailboat"></video>
+            <button type="button" class="tap-play" hidden>Play drawing</button>
             <figcaption>
               <button class="feeder-toggle round-control" type="button" aria-controls="reel-pacific" hidden>
                 <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path data-motion-icon d="m8 5 11 7-11 7Z" /></svg>
@@ -164,7 +167,7 @@
           <div class="spec-copy">
             <p class="kicker">Specifications</p>
             <h2 id="spec-heading">Fold it up<br /> and go.</h2>
-            <p>Carry Cork V1 by the handle. Run it on the built-in battery or plug it in.</p>
+            <p>Fold the arms and lift by the handle. Run on battery power or plug in.</p>
             <dl class="dimensions">
               <div><dt>Core footprint</dt><dd>200 × 191 <small>mm</small></dd></div>
               <div><dt>Motion</dt><dd>3 <small>axes</small></dd></div>
@@ -174,7 +177,7 @@
           <figure class="dimension-scene" data-motion-feature>
             <video id="reel-dimensions" class="feeder-video" width="1440" height="864" muted playsinline preload="none"
               poster="/assets/media/corkbot/dimensions.webp" data-intro="/assets/media/corkbot/dimensions-start.webp"
-              data-motion-src="/assets/media/corkbot/dimensions.mp4" aria-label="Cork V1 writes its 300 × 350 mm drawing area in blue ink"></video>
+              data-motion-src="/assets/media/corkbot/dimensions.mp4" data-mobile-src="/assets/media/corkbot/dimensions-mobile.mp4" aria-label="Cork V1 writes its 300 × 350 mm drawing area in blue ink"></video>
             <figcaption>
               <button class="feeder-toggle round-control" type="button" aria-controls="reel-dimensions" hidden>
                 <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path data-motion-icon d="m8 5 11 7-11 7Z" /></svg>
@@ -240,18 +243,19 @@
           <figure class="placing-scene" id="four-axis-gripper" data-motion-feature>
             <div class="placement">
               <video id="reel-grip-specs" class="feeder-video" width="1350" height="1080" muted playsinline preload="none"
-                poster="/assets/media/corkbot/grip-specs.webp" data-intro="/assets/media/corkbot/grip-specs-start.webp"
-                data-motion-src="/assets/media/corkbot/grip-specs.mp4" aria-label="The four-axis gripper places the Cork V1 spec sheet. Battery life target of 2 hours, closed-loop motion control and active pressure control."></video>
-              <img class="landing-proof" src="/assets/media/corkbot/grip-specs.webp" width="2400" height="1920" loading="lazy" alt="Cork V1 specifications with battery, motion and pressure icons" aria-hidden="true" />
+                poster="/assets/media/corkbot/grip-specs.webp?v=20261216-plus" data-intro="/assets/media/corkbot/grip-specs-start.webp?v=20261216-plus"
+                data-motion-src="/assets/media/corkbot/grip-specs.mp4?v=20261216-plus" data-mobile-src="/assets/media/corkbot/grip-specs-mobile.mp4?v=20261216-plus" aria-label="The four-axis gripper places the Cork V1 spec sheet. 2+ hours of continuous use per charge, closed-loop motion control and active pressure control."></video>
+              <img class="landing-proof" src="/assets/media/corkbot/grip-specs.webp?v=20261216-plus" width="2400" height="1920" loading="lazy" alt="Cork V1 specs including 2+ hours of continuous use" aria-hidden="true" />
               <button type="button" class="spec-open" popovertarget="read-specs" aria-label="Enlarge Cork V1 specifications"></button>
               <section class="spec-sheet" id="read-specs" popover="auto" aria-labelledby="sheet-title">
                 <button class="sheet-close" type="button" popovertarget="read-specs" popovertargetaction="hide" aria-label="Close specifications">×</button>
                 <h3 id="sheet-title">Cork V1<span>.</span></h3>
                 <ul>
-                  <li><strong>2 hours</strong>Battery life target</li>
+                  <li><strong>2+ hours</strong>Continuous use</li>
                   <li><strong>Closed-loop</strong>Motion control</li>
                   <li><strong>Active</strong>Pressure control</li>
                 </ul>
+                <p class="runtime-note">With short drawing sessions and breaks in between, one charge can last a full workday.</p>
               </section>
             </div>
             <figcaption>
@@ -259,14 +263,15 @@
                 <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path data-motion-icon d="m8 5 11 7-11 7Z" /></svg>
                 <span data-motion-label>Play animation</span>
               </button>
-              <a class="feeder-error" href="/assets/media/corkbot/grip-specs.mp4" hidden>Open animation</a>
-              <a href="/gallery#four-axis-gripper">Four-axis gripper concept <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a class="feeder-error" href="/assets/media/corkbot/grip-specs.mp4?v=20261216-plus" hidden>Open animation</a>
+              <button type="button" class="spec-read" popovertarget="read-specs">Read specs</button>
+              <a href="/gallery#four-axis-gripper">Gripper concept <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </figcaption>
           </figure>
           <div class="feature-story" id="cad-flow">
-            <p class="kicker">Cork V1</p>
+            <p class="kicker">Cork V1 specs</p>
             <h2 id="making-title">At a glance.</h2>
-            <p>Draw away from an outlet. Cork V1 tracks the arm’s position and adjusts pen pressure as it moves.</p>
+            <p>Get 2+ hours of continuous use on one charge. With shorter drawing sessions, a charge can last a full workday.</p>
             <a class="line-link" href="/how-it-works">How it works <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
             <details class="use-details">
               <summary>More ways to use Cork V1 <span aria-hidden="true">+</span></summary>
