@@ -13,12 +13,27 @@
     let visible = false, active = true, manualPlay = false, manualPause = false;
     let blocked = false, failed = false, pending = false, generation = 0;
     const constrained = () => connection?.saveData || ['slow-2g', '2g'].includes(connection?.effectiveType);
-    const allowed = () => visible && active && !document.hidden && !dialog?.open && !failed &&
-      (manualPlay || (!manualPause && !blocked && !reduced.matches && !constrained()));
+    // New drawing and placement scenes must be legible before the clock starts.
+    // Their static posters show the completed action, including the readable specs.
+    const intro = video.dataset.intro;
+    const finished = video.poster;
+    let entered = !intro, started = false;
+    const stage = (running, complete = false) => {
+      if (!intro) return;
+      feature.toggleAttribute('data-running', running);
+      feature.toggleAttribute('data-complete', complete);
+      if (!started || failed) video.poster = running ? intro : finished;
+    };
+    const prepare = () => {
+      if (!started) stage('IntersectionObserver' in window && !reduced.matches && !constrained() && !blocked);
+    };
+    const allowed = () => visible && !feature.hidden && active && !document.hidden && !dialog?.open && !failed &&
+      (manualPlay || (entered && !manualPause && !blocked && !reduced.matches && !constrained()));
     const update = () => {
       const playing = !video.paused;
-      label.textContent = playing ? 'Pause animation' : 'Play animation';
-      icon.setAttribute('d', playing ? 'M8 5v14M16 5v14' : 'm8 5 11 7-11 7Z');
+      label.textContent = playing ? 'Pause animation' : video.ended ? 'Replay animation' : 'Play animation';
+      icon.setAttribute('d', playing ? 'M8 5v14M16 5v14' :
+        video.ended ? 'M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5' : 'm8 5 11 7-11 7Z');
     };
     const stop = () => {
       generation++;
@@ -30,6 +45,7 @@
       if (!video.paused || pending) return;
       const token = ++generation;
       pending = true;
+      stage(true);
       if (!video.getAttribute('src')) video.src = video.dataset.motionSrc;
       video.play().then(() => {
         if (token === generation) pending = false;
@@ -39,6 +55,7 @@
         if (token !== generation) return;
         pending = false;
         blocked = true;
+        stage(false, true);
         manualPlay = false;
         update();
       });
@@ -47,9 +64,21 @@
     button.hidden = false;
     video.muted = true;
     video.addEventListener('play', update);
+    video.addEventListener('playing', () => { started = true; });
     video.addEventListener('pause', update);
+    video.addEventListener('ended', () => {
+      stage(false, true);
+      manualPause = true;
+      manualPlay = false;
+      update();
+    });
+    video.addEventListener('plotchange', () => {
+      if (!feature.hidden && video.ended) manualPause = false;
+      sync();
+    });
     video.addEventListener('error', () => {
       failed = true;
+      stage(false, true);
       stop();
       button.hidden = true;
       error.hidden = false;
@@ -62,20 +91,28 @@
         manualPlay = false;
       } else {
         manualPlay = true;
+        entered = true;
         manualPause = blocked = false;
       }
       sync();
     });
+    prepare();
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(entries => {
-        visible = entries[0].isIntersecting;
+        const entry = entries[entries.length - 1];
+        visible = entry.isIntersecting;
+        if (visible && !entered) {
+          const ratio = entry.intersectionRatio ?? 1;
+          const fillsScreen = entry.rootBounds && entry.intersectionRect.height >= entry.rootBounds.height * .65;
+          entered = ratio >= .42 || fillsScreen;
+        }
         sync();
-      }, {threshold: .25}).observe(video);
+      }, {threshold: intro ? [0, .15, .25, .33, .42, .55] : [0, .25]}).observe(video);
     } else {
       visible = true;
       blocked = true; // Browsers without visibility observation use explicit play.
     }
-    const preferencesChanged = () => { manualPlay = false; sync(); };
+    const preferencesChanged = () => { manualPlay = false; prepare(); sync(); };
     reduced.addEventListener('change', preferencesChanged);
     connection?.addEventListener?.('change', preferencesChanged);
     document.addEventListener('visibilitychange', sync);

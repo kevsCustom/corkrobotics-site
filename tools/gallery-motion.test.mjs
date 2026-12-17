@@ -10,13 +10,17 @@ function events(target = {}) {
   target.emit = name => handlers.get(name)?.forEach(fn => fn());
   return target;
 }
-function page({reduced = false, saveData = false, reject = false, delayed = false, count = 1} = {}) {
+function page({reduced = false, saveData = false, reject = false, delayed = false, scene = false, count = 1} = {}) {
   const dialog = events({open:false}), imageLink = events();
   const preference = events({matches:reduced}), connection = events({saveData});
   const players = Array.from({length:count}, (_, index) => {
     let finish;
     const label = {}, icon = {setAttribute() {}}, error = {hidden:true};
     const video = events({paused:true, dataset:{motionSrc:`/film-${index}.mp4`}, plays:0});
+    if (scene) {
+      video.dataset.intro = '/before.webp';
+      video.poster = '/after.webp';
+    }
     video.getAttribute = () => video.src || null;
     video.removeAttribute = () => { delete video.src; };
     video.load = () => {};
@@ -24,18 +28,19 @@ function page({reduced = false, saveData = false, reject = false, delayed = fals
     video.play = () => {
       video.plays++;
       if (reject) return Promise.reject(new Error('autoplay blocked'));
-      const played = () => { video.paused = false; video.emit('play'); };
+      const played = () => { video.ended = video.paused = false; video.emit('play'); video.emit('playing'); };
       if (delayed) return new Promise(resolve => { finish = () => { played(); resolve(); }; });
       played(); return Promise.resolve();
     };
     const button = events({hidden:true,querySelector:s=>s==='[data-motion-label]'?label:icon});
     const feature = {querySelector:s=>({'.feeder-video':video,'.feeder-toggle':button,'.feeder-error':error})[s]};
+    feature.toggleAttribute = (key, enabled) => feature[key] = enabled;
     return {video,button,label,error,feature,finish:()=>finish()};
   });
   const document = events({hidden:false,querySelector:()=>dialog,querySelectorAll:s=>s==='[data-motion-feature]'?players.map(p=>p.feature):[imageLink]});
   class IntersectionObserver {
     constructor(fn) { this.fn=fn; }
-    observe(video) { players.find(p=>p.video===video).visible=value=>this.fn([{isIntersecting:value}]); }
+    observe(video) { players.find(p=>p.video===video).visible=(value, intersectionRatio)=>this.fn([{isIntersecting:value, intersectionRatio}]); }
   }
   const window = events({matchMedia:()=>preference, IntersectionObserver});
   vm.runInNewContext(source,{window,document,navigator:{connection},IntersectionObserver});
@@ -86,4 +91,38 @@ test('two animations keep playback, manual pause and errors independent', async 
   p.dialog.open=true;p.imageLink.emit('click');assert.equal(feeder.video.paused,true);
   p.dialog.open=false;p.dialog.emit('close');await flush();assert.equal(feeder.video.paused,false);
   assert.equal(gripper.video.paused,true);
+});
+
+test('the gripper waits for a clear view, lands once and leaves the spec sheet in place until replay', async () => {
+  const p = page({scene:true});
+  assert.equal(p.video.poster, '/before.webp');
+  p.visible(true, .2);
+  assert.equal(p.video.plays, 0);
+  p.visible(true, .48);
+  await flush();
+  assert.equal(p.video.plays, 1);
+  assert.equal(p.feature['data-running'], true);
+  p.video.ended = p.video.paused = true;
+  p.video.emit('ended');
+  p.visible(false, 0);
+  p.visible(true, 1);
+  assert.equal(p.feature['data-running'], false);
+  assert.equal(p.feature['data-complete'], true);
+  assert.equal(p.video.plays, 1);
+  p.button.emit('click');
+  await flush();
+  assert.equal(p.feature['data-complete'], false);
+  assert.equal(p.video.plays, 2);
+});
+
+test('a reduced, blocked or failed scene leaves the finished poster and spec sheet available', async () => {
+  for (const opts of [{reduced:true}, {saveData:true}, {reject:true}, {}]) {
+    const p = page({scene:true,...opts});
+    p.visible(true, 1);
+    await flush();
+    if (!Object.keys(opts).length) p.video.emit('error');
+    assert.equal(p.video.poster, '/after.webp');
+    assert.equal(p.feature['data-running'], false);
+    if (opts.saveData || opts.reduced) assert.equal(p.video.plays, 0);
+  }
 });
