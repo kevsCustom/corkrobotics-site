@@ -173,3 +173,9 @@ test('the carried sheet, finished poster and native reader all describe Cork V1'
   assert.ok(style.includes('.placing-scene:not([data-running]) .spec-open'));
   assert.ok(style.includes('.placing-scene[data-complete] .landing-proof'));
 });
+
+test('large product headings stay inside the page and film, away from the consent notice', async () => {
+  const css = await load('assets/css/showcase.css');
+  assert.doesNotMatch(css, /\.v1-home\s+h[23]\s*\{/);
+  assert.equal(css.match(/\.v1-home :where\(main, \.film-dialog\) h2 \{/g)?.length, 2);
+});

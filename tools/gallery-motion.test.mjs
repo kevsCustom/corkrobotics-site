@@ -23,7 +23,7 @@ function page({reduced = false, saveData = false, reject = false, delayed = fals
     }
     video.getAttribute = () => video.src || null;
     video.removeAttribute = () => { delete video.src; };
-    video.load = () => {};
+    video.load = () => { video.error = null; };
     video.pause = () => { video.paused = true; video.emit('pause'); };
     video.play = () => {
       video.plays++;
@@ -124,5 +124,50 @@ test('a reduced, blocked or failed scene leaves the finished poster and spec she
     assert.equal(p.video.poster, '/after.webp');
     assert.equal(p.feature['data-running'], false);
     if (opts.saveData || opts.reduced) assert.equal(p.video.plays, 0);
+  }
+});
+
+test('a failed media request gets one retry, then the finished poster and direct link', async () => {
+  for (const code of [2,4]) {
+    const p = page({scene:true});
+    const timers = [];
+    p.window.setTimeout = callback => timers.push(callback);
+    p.visible(true, 1);
+    await flush();
+    p.video.error = {code};
+    p.video.emit('error');
+    assert.equal(p.video.plays,1);
+    assert.equal(timers.length,1);
+    assert.equal(p.error.hidden,true);
+    timers.shift()();
+    await flush();
+    assert.equal(p.video.plays,2);
+    assert.equal(p.video.src,'/film-0.mp4');
+    p.video.error = {code};
+    p.video.emit('error');
+    assert.equal(timers.length,0);
+    assert.equal(p.error.hidden,false);
+    assert.equal(p.video.poster,'/after.webp');
+    assert.equal(p.feature['data-running'],false);
+  }
+});
+
+test('a pending media retry stays stopped while offscreen or manually paused', async () => {
+  for (const pause of [true,false]) {
+    const p=page({scene:true});
+    let retry;
+    p.window.setTimeout = callback => { retry = callback; };
+    p.visible(true,1);
+    await flush();
+    p.video.error = {code:2};
+    p.video.emit('error');
+    if (pause) p.button.emit('click');
+    p.visible(false,0);
+    retry();
+    await flush();
+    assert.equal(p.video.plays,1);
+    p.visible(true,1);
+    await flush();
+    assert.equal(p.video.plays,pause ? 1 : 2);
   }
 });
