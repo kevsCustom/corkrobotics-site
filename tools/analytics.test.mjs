@@ -363,10 +363,10 @@ test('Cork Robotics pages include shared analytics in order, and the public buil
   for (const path of pages.filter((path) => !path.startsWith('lightcontrol/'))) {
     const html = await readFile(resolve(site, path), 'utf8');
     assert.equal((html.match(/\/assets\/js\/analytics\.js\?/g) || []).length, 1, path);
-    assert.match(html, /analytics\.js\?v=202611(?:05|15|16)-projects" defer/, path);
+    assert.match(html, /analytics\.js\?v=(?:202611(?:05|15|16)-projects|20261216-phone)" defer/, path);
     assert.match(html, /analytics-config\.js\?v=20261011" defer/);
     assert.ok(html.indexOf('analytics-config.js') < html.indexOf('analytics.js'), path);
-    assert.match(html, /\/assets\/css\/analytics\.css\?v=20261011/);
+    assert.match(html, /\/assets\/css\/analytics\.css\?v=(?:20261011|20261216-phone)/);
     assert.doesNotMatch(html, /googletagmanager\.com|google-analytics\.com/, `${path} must not directly load Google`);
   }
   const root = await mkdtemp(resolve(tmpdir(), 'cork-analytics-build-'));

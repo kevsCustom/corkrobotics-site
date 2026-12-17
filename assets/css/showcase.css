@@ -57,6 +57,16 @@
 .explore svg { width: 18px; height: 22px; color: var(--accent); transition: transform .3s }
 .explore:hover svg { transform: translateY(4px) }
 .plot { display: contents }
+.tap-play {
+  position: absolute; bottom: 18%; right: 25%; z-index: 2;
+  min-height: 46px; padding: 0 20px; font: 600 14px/1.3 Manrope, sans-serif;
+  color: var(--ink); background: #0b121be8; border: 1px solid #bfe5ff88;
+  border-radius: 30px; cursor: pointer;
+}
+.tap-play::before { content: ""; display: inline-block; margin-right: 10px; border-block: 6px solid transparent; border-left: 9px solid var(--accent) }
+@media(max-width:960px) {
+  .tap-play { position: relative; grid-area: 2/1/3/-1; justify-self: center; align-self: center; inset: auto }
+}
 .plot .feeder-video {
   position: absolute; z-index: -1; pointer-events: none;
   width: min(77%, 121svh); max-width: none; height: auto; aspect-ratio: 1.4;
@@ -129,27 +139,34 @@
   .explore { display: none }
 }
 @media(max-width:620px) {
-  .showcase { min-height: 0; padding-top: clamp(36px,6.5svh,64px); padding-bottom: clamp(28px,4.5svh,48px); row-gap: 10px }
-  .hero-message h1 { font-size: clamp(68px,18vw,94px); margin-top: 11px }
-  .hero-message .kicker { font-size: 10px }
-  .hero-lead { max-width: 33ch; font-size: clamp(16px,4.1vw,18px); line-height: 1.5; margin-bottom: 24px }
+  .v1-home { --nav-height: 60px; --section: clamp(48px,13vw,62px) }
+  .v1-home .masthead:not(.show-launch) .top-action { display: none }
+  .v1-home .masthead .menu-toggle { justify-self: end }
+  .showcase {
+    min-height: 0; padding-top: clamp(24px,4.5svh,42px); padding-bottom: 26px;
+    row-gap: 8px; grid-template-columns: minmax(0,1fr) 46px;
+  }
+  .hero-message h1 { font-size: clamp(60px,17vw,86px); margin-top: 9px; letter-spacing: -.071em }
+  .hero-message .kicker { font-size: 11px; letter-spacing: .13em }
+  .hero-lead { max-width: 32ch; font-size: clamp(16px,4.1vw,18px); line-height: 1.5; margin-block: 12px 20px; text-wrap: balance }
   .hero-actions { gap: 20px }
-  .action { min-height: 50px; padding-inline: 19px; font-size: 13px; gap: 11px }
-  .watch { font-size: 13px; gap: 8px }
+  .action { min-height: 48px; padding-inline: 18px; font-size: 14px; gap: 10px }
+  .watch { font-size: 14px; gap: 8px }
   .watch span { width: 30px; height: 30px }
-  .showcase .plot .feeder-video { width: 123%; margin: -4% -12% -2% }
-  .showcase .plot:not(#plot-bloom) .feeder-video { width: 108%; margin: 2% -5% 3% }
-  .plot-picker { gap: clamp(10px,4vw,22px); justify-self: start }
-  .plot-picker button { flex-direction: column; gap: 7px; font-size: clamp(11px,3.08vw,13px); padding: 3px 0 6px }
-  .plot-picker svg { width: 22px; height: 22px }
+  .showcase .plot .feeder-video { width: min(122%, 63svh); margin: -4% -11% -3% }
+  .showcase .plot:not(#plot-bloom) .feeder-video { width: min(108%, 56svh); margin: 1% -4% 2% }
+  .plot-picker { gap: clamp(12px,4.7vw,24px); justify-self: start; align-self: center }
+  .plot-picker button::after { bottom: 0 }
+  .plot-picker button { min-height: 44px; font-size: clamp(12px,3.35vw,14px); line-height: 1.4 }
+  .plot-picker svg { display: none }
   .showcase .round-control { margin-right: 1px }
 }
 @media(max-width:370px) {
   .hero-actions { gap: 13px }
-  .hero-message .watch, .hero-message .action { font-size: 12px; gap: 7px }
+  .hero-message .watch, .hero-message .action { font-size: 13px; gap: 7px }
   .hero-message .action { padding: 0 14px }
   .plot-picker { gap: 12px }
-  .plot-picker button { font-size: 11px }
+  .plot-picker button { font-size: 12px }
 }
 /* Keep the mechanism in view while comparing the four features. */
 .machine { background: #11161c; border-block: 1px solid #ffffff0d }
@@ -250,7 +267,8 @@
 }
 .landing-proof { pointer-events: none; opacity: 0 }
 .placing-scene[data-complete] .landing-proof { opacity: 1 }
-.spec-open, .spec-sheet { display: none }
+.spec-open, .spec-read, .spec-sheet { display: none }
+.runtime-note { border-top: 1px solid #10233630; margin: 20px 0 0; padding-top: 16px; font-size: 15px; line-height: 1.5; color: #3e5466 }
 @supports selector(:popover-open) {
   .placing-scene:not([data-running]) .spec-open {
     display: block; position: absolute; width: 52.6%; height: 74.55%; left: 49.98%; top: 53.88%;
@@ -273,8 +291,13 @@
   .spec-sheet strong { display: block; font-size: clamp(25px,5.6vw,32px); letter-spacing: -.04em; font-weight: 600; color: #102336 }
   .sheet-close { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; background: none; border: 0; font-size: 32px; line-height: 1; color: #102336; cursor: pointer }
   .sheet-close:focus-visible { outline-color: #14517e }
+  .spec-read {
+    display: inline-flex; align-items: center; min-height: 44px; background: transparent;
+    color: var(--accent); cursor: zoom-in; font: 600 14px/1.4 Manrope,sans-serif;
+  }
+  .spec-sheet:popover-open { max-height: 88dvh; overscroll-behavior: contain }
 }
-.placing-scene figcaption { justify-content: center; margin-top: 14px }
+.placing-scene figcaption { flex-wrap: wrap; justify-content: center; margin-top: 14px }
 .placing-scene figcaption a, .feed-legend a, .gallery-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: 44px }
 .placing-scene figcaption a:hover, .feed-legend a:hover, .gallery-link:hover { color: var(--accent) }
 .placing-scene figcaption svg, .feed-legend svg, .gallery-link svg { width: 15px; height: 15px }
@@ -382,6 +405,17 @@
   .dimension-scene figcaption { left: 11.5%; top: 74% }
   .feature-story { grid-row: 1; max-width: 52ch }
   .placing-scene { width: min(100%,610px); justify-self: center }
+  .making { row-gap: 20px }
+  .feature-story { display: contents }
+  .feature-story .kicker { grid-row: 1 }
+  .feature-story h2 { grid-row: 2; margin-top: -7px }
+  .feature-story > p:not(.kicker) { grid-row: 3; margin: 0; max-width: 46ch }
+  .placing-scene { grid-row: 4 }
+  .feature-story > .line-link { display: none }
+  .use-details { margin-top: 0; padding-top: 6px }
+  .finish-section .finish-layout { row-gap: 22px }
+  .finish-section { padding-bottom: 0 }
+  .spec-copy { padding-top: var(--section) }
   .feed-tray { width: 120%; margin-left: -10% }
   .pen-lines { right: -27%; width: 47% }
 }
@@ -391,9 +425,24 @@
   .dimensions dt, .spec-copy .dimension-note, .caveat { font-size: 12px }
   .steps summary { min-height: 61px }
   .placement { margin-inline: calc(-1 * var(--gutter)) }
-  .feed-legend, .dimension-scene figcaption, .placing-scene figcaption { font-size: 12px; gap: 10px }
-  .letter { padding: 56px 16px 86px }
-  .letter .kicker { font-size: 10px; letter-spacing: .105em }
+  .feed-legend, .dimension-scene figcaption, .placing-scene figcaption { font-size: 13px; gap: 10px }
+  .placing-scene figcaption { margin-top: 8px; gap: 0 14px }
+  .placing-scene figcaption a { margin-left: auto; gap: 6px }
+  .placing-scene .spec-read { font-size: 14px; padding-inline: 0 }
+  .dimensions, .spec-copy .dimension-note { margin-top: 12px }
+  .spec-copy h2 + p { margin-bottom: 18px }
+  .dimension-scene { margin-top: 12px }
+  .dimension-scene figcaption { top: auto; left: var(--gutter); bottom: 1% }
+  .prototype-proof { margin-top: 14px }
+  .placing-scene[data-play-needed] .round-control, .dimension-scene[data-play-needed] .round-control {
+    background: var(--accent); color: var(--paper);
+  }
+  .feature-story > p:not(.kicker), .spec-copy h2 + p, .steps details p { line-height: 1.6; text-wrap: pretty }
+  .future .related-films { gap: 8px }
+  .dispatch { padding-top: 42px }
+  .letter { padding: 48px 16px 64px }
+  .letter .kicker { font-size: 11px; letter-spacing: .07em; text-wrap: balance }
+  .letter h2 + p { margin-block: 12px 22px; text-wrap: balance }
   .letter .hero-actions { flex-direction: column; gap: 10px }
   .pen-lines { top: auto; right: -26%; bottom: -32%; width: 82% }
   .finish-panel .finish-options { gap: 0; justify-content: flex-start }

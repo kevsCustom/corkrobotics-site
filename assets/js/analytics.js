@@ -222,7 +222,12 @@
     status.textContent = '';
     panel.hidden = false;
     preferenceButton.setAttribute('aria-expanded', 'true');
-    if (focus) { previousFocus = document.activeElement; panel.focus(); }
+    if (focus) {
+      previousFocus = document.activeElement;
+      // An explicit request from the footer opens beside the visitor.
+      if (panel.parentElement && panel.parentElement !== document.body) document.body.appendChild(panel);
+      panel.focus();
+    }
   }
 
   function addInterface() {
@@ -251,8 +256,8 @@
     panel.tabIndex = -1;
     panel.setAttribute('aria-labelledby', 'cork-analytics-title');
     panel.innerHTML = '<div><h2 id="cork-analytics-title">Optional website analytics</h2>'
-      + '<p>May we use Google Analytics cookies to understand visits and returning browsers? '
-      + 'You can decline and still use the whole site. <a href="/launch-privacy#website-analytics">Privacy notice</a>.</p>'
+      + '<p>Allow Google Analytics cookies to measure visits to our site? '
+      + '<a href="/launch-privacy#website-analytics">Privacy notice</a>.</p>'
       + '<p class="cork-analytics-exclusion" hidden>Visits from this browser are excluded from Google Analytics.</p></div>'
       + '<div class="cork-analytics-actions"><button type="button" data-analytics-choice="accepted">Accept</button>'
       + '<button type="button" data-analytics-choice="declined">Decline</button>'
@@ -264,7 +269,10 @@
     });
     panel.querySelector('.cork-analytics-close').addEventListener('click', closePanel);
     panel.addEventListener('keydown', (event) => { if (event.key === 'Escape') closePanel(); });
-    document.body.appendChild(panel);
+    // On a phone, keep first-visit choices in the page below the drawing controls.
+    const opening = document.querySelector('.v1-home .opening');
+    if (opening && window.matchMedia('(max-width: 720px)').matches) opening.after(panel);
+    else document.body.appendChild(panel);
     if (!optedOut && consent !== 'accepted' && consent !== 'declined') showPanel();
   }
 

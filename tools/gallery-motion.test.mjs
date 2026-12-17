@@ -10,13 +10,15 @@ function events(target = {}) {
   target.emit = name => handlers.get(name)?.forEach(fn => fn());
   return target;
 }
-function page({reduced = false, saveData = false, reject = false, delayed = false, scene = false, count = 1} = {}) {
+function page({reduced = false, saveData = false, reject = false, delayed = false, scene = false, count = 1, mobile = false} = {}) {
   const dialog = events({open:false}), imageLink = events();
   const preference = events({matches:reduced}), connection = events({saveData});
   const players = Array.from({length:count}, (_, index) => {
     let finish;
     const label = {}, icon = {setAttribute() {}}, error = {hidden:true};
     const video = events({paused:true, dataset:{motionSrc:`/film-${index}.mp4`}, plays:0});
+    const hint = events({hidden:true});
+    if (mobile) video.dataset.mobileSrc = '/phone.mp4';
     if (scene) {
       video.dataset.intro = '/before.webp';
       video.poster = '/after.webp';
@@ -27,24 +29,27 @@ function page({reduced = false, saveData = false, reject = false, delayed = fals
     video.pause = () => { video.paused = true; video.emit('pause'); };
     video.play = () => {
       video.plays++;
-      if (reject) return Promise.reject(new Error('autoplay blocked'));
+      if (reject === true || (reject === "once" && video.plays === 1)) return Promise.reject(new Error('autoplay blocked'));
       const played = () => { video.ended = video.paused = false; video.emit('play'); video.emit('playing'); };
       if (delayed) return new Promise(resolve => { finish = () => { played(); resolve(); }; });
       played(); return Promise.resolve();
     };
     const button = events({hidden:true,querySelector:s=>s==='[data-motion-label]'?label:icon});
-    const feature = {querySelector:s=>({'.feeder-video':video,'.feeder-toggle':button,'.feeder-error':error})[s]};
+    const feature = {querySelector:s=>({'.feeder-video':video,'.feeder-toggle':button,'.feeder-error':error, '.tap-play':hint})[s]};
     feature.toggleAttribute = (key, enabled) => feature[key] = enabled;
-    return {video,button,label,error,feature,finish:()=>finish()};
+    return {video,button,label,error,hint,feature,finish:()=>finish()};
   });
   const document = events({hidden:false,querySelector:()=>dialog,querySelectorAll:s=>s==='[data-motion-feature]'?players.map(p=>p.feature):[imageLink]});
   class IntersectionObserver {
     constructor(fn) { this.fn=fn; }
     observe(video) { players.find(p=>p.video===video).visible=(value, intersectionRatio)=>this.fn([{isIntersecting:value, intersectionRatio}]); }
   }
-  const window = events({matchMedia:()=>preference, IntersectionObserver});
+  const timers = new Map();
+  let id = 0;
+  const window = events({matchMedia:q=> q.includes('width') ? {matches:mobile} : preference, IntersectionObserver,
+    setTimeout(fn) {timers.set(++id, fn); return id;}, clearTimeout(id){timers.delete(id);} });
   vm.runInNewContext(source,{window,document,navigator:{connection},IntersectionObserver});
-  return {...players[0],players,dialog,imageLink,document,window,preference,connection};
+  return {...players[0],players,dialog,imageLink,document,window,preference,connection,timers};
 }
 test('animation loads only on screen and pauses offscreen or behind an image or film dialog',async()=>{
   const p=page();assert.equal(p.video.src,undefined);
@@ -170,4 +175,62 @@ test('a pending media retry stays stopped while offscreen or manually paused', a
     await flush();
     assert.equal(p.video.plays,pause ? 1 : 2);
   }
+});
+
+test('phone video stays inline and silent, with one-tap recovery when autoplay is blocked',async()=>{
+  const p = page({mobile:true,reject:"once"});
+  p.visible(true);
+  assert.equal(p.video.src, '/phone.mp4');
+  assert.equal(p.video.playsInline,true);
+  assert.equal(p.video.defaultMuted && p.video.muted,true);
+  await flush();
+  assert.equal(p.hint.hidden,false);
+  assert.equal(p.video.src,undefined);
+  p.hint.emit('click');
+  await flush();
+  assert.equal(p.video.paused,false);
+  assert.equal(p.hint.hidden,true);
+  assert.equal(p.timers.size,0);
+});
+
+test('a hung mobile request reveals the finished sheet, and a cancelled timer cannot interrupt playback', async()=>{
+  const p = page({scene:true,mobile:true,delayed:true});
+  p.visible(true,1);
+  const [late] = p.timers.values();
+  p.visible(false,0);
+  assert.equal(p.timers.size,0);
+  p.visible(true,1);
+  late();
+  assert.equal(p.feature['data-running'],true);
+  const [expire] = p.timers.values();
+  expire();
+  assert.equal(p.hint.hidden,false);
+  assert.equal(p.video.poster,'/after.webp');
+  assert.equal(p.feature['data-complete'],true);
+  p.finish();await flush();
+  assert.equal(p.video.paused,true);
+  p.hint.emit('click');p.finish();await flush();
+  assert.equal(p.video.paused,false);
+});
+
+test('rejected manual playback retains a usable direct link and poster', async()=>{
+  const p=page({scene:true,mobile:true,reject:true,reduced:true});
+  p.visible(true,1);
+  assert.equal(p.video.src,undefined);
+  assert.equal(p.hint.hidden,false);
+  p.hint.emit('click');await flush();
+  assert.equal(p.error.hidden,false);
+  assert.equal(p.video.poster,'/after.webp');
+  assert.equal(p.hint.hidden,true);
+});
+
+test('a mobile media error switches to the original encode only once', async()=>{
+  const p=page({scene:true,mobile:true});
+  p.visible(true,1);await flush();
+  assert.equal(p.video.src,'/phone.mp4');
+  p.video.error={code:3}; p.video.emit('error');
+  const [retry] = p.timers.values();
+  retry();await flush();
+  assert.equal(p.video.src,'/film-0.mp4');
+  assert.equal(p.video.plays,2);
 });

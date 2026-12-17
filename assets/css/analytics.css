@@ -51,3 +51,20 @@ body > .cork-analytics-preferences { display: block; margin: 1rem auto; }
   .cork-analytics-panel { flex-direction: column; align-items: stretch; gap: .8rem; padding: 1rem; inset-inline: .5rem; bottom: .5rem; max-height: calc(100dvh - 1rem); overflow: auto; }
   .cork-analytics-actions button { flex: 1; }
 }
+
+@media (max-width: 720px) {
+  body .cork-analytics-panel {
+    bottom: max(.5rem, env(safe-area-inset-bottom)); gap: 10px; padding: 12px 14px;
+    font-size: max(14px, .875rem); line-height: 1.45;
+  }
+  .cork-analytics-panel h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .cork-analytics-panel > div:first-child { padding-right: 34px }
+  .cork-analytics-actions .cork-analytics-close {
+    position: absolute; top: 2px; right: 1px; border: none; padding: 0; width: 44px; font-size: 0;
+  }
+  .cork-analytics-actions .cork-analytics-close::after { content: "×"; font: 400 24px/1 system-ui }
+  .v1-home .opening + .cork-analytics-panel {
+    position: relative; z-index: auto; inset: auto; max-height: none; margin-inline: var(--gutter);
+    margin-bottom: 24px; box-shadow: none;
+  }
+}

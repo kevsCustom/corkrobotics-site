@@ -3,7 +3,8 @@
   const picker = document.querySelector('.plot-picker');
   const options = [...picker.querySelectorAll('button')];
   const select = choice => {
-    for (const option of options) {
+    // Pause the old video before starting the selected one in the same tap.
+    for (const option of [...options.filter(o => o !== choice), choice]) {
       const shown = option === choice;
       const stage = document.getElementById(option.getAttribute('aria-controls'));
       const reel = stage.querySelector('video');
@@ -18,6 +19,16 @@
   };
   options.forEach(option => option.addEventListener('click', () => select(option)));
   picker.hidden = false;
+
+  // Keep one launch action in the opening view on phones.
+  const heroAction = document.querySelector('.opening .action');
+  const masthead = document.querySelector('.masthead');
+  if (masthead && heroAction && 'IntersectionObserver' in window) {
+    const header = new IntersectionObserver(([entry]) => {
+      masthead.classList.toggle('show-launch', entry.boundingClientRect.bottom <= 60);
+    }, {rootMargin: '-60px 0px 0px 0px'});
+    header.observe(heroAction);
+  }
 
   const details = [...document.querySelectorAll('.steps details')];
   const images = document.querySelectorAll('[data-detail]');

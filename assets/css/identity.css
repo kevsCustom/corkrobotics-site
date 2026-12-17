@@ -139,7 +139,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .masthead .top-action { font-size: 12px; padding-inline: 13px; min-height: 39px; gap: 8px }
   .masthead .top-action .ui-icon { width: 13px }
   .site-footer .footer-top { flex-wrap: wrap; gap: 12px; align-items: center }
-  .cork-analytics-panel { padding: 16px; gap: 14px }
+  .cinematic-page .email-row input { font-size: 16px }
+  .cork-analytics-panel { padding: 14px; gap: 12px }
   .cork-analytics-actions { width: 100% }
   .cork-analytics-actions button { padding-inline: 13px; flex: 1 }
 }

@@ -62,7 +62,7 @@ function setup(reduced = false) {
     observe(target) { target.seen = (isIntersecting,intersectionRatio) => this.callback([{isIntersecting,intersectionRatio,target}]); }
     unobserve(target) { delete target.seen; }
   }
-  const window = node({IntersectionObserver, matchMedia: () => node({matches:reduced})});
+  const window = node({innerHeight: 800, IntersectionObserver, matchMedia: () => node({matches:reduced})});
   for (const src of scripts) vm.runInNewContext(src, {document,window,IntersectionObserver,Event,navigator:{}});
   return {players,picker,steps,images,tray,classes,replay};
 }
@@ -162,11 +162,14 @@ test('the carried sheet, finished poster and native reader all describe Cork V1'
   const scene = html.match(/<figure class="placing-scene"[^]*?<\/figure>/)[0];
   assert.match(scene, /grip-specs\.mp4/);
   assert.match(scene, /grip-specs\.webp/);
+  assert.match(scene, /2 hours of continuous use per charge/);
+  assert.match(scene, /short drawing sessions[^<]*can last a full workday/);
+  assert.doesNotMatch(html, /battery life target/i);
   assert.match(scene, /class="spec-open" popovertarget="read-specs"/);
   assert.match(scene, /id="read-specs" popover="auto"/);
   assert.match(scene, /popovertarget="read-specs" popovertargetaction="hide"/);
   assert.deepEqual([...scene.matchAll(/<li><strong>(.*?)<\/strong>(.*?)<\/li>/g)].map(m => m.slice(1)), [
-    ['2 hours', 'Battery life target'], ['Closed-loop', 'Motion control'], ['Active', 'Pressure control']
+    ['2 hours', 'Continuous use'], ['Closed-loop', 'Motion control'], ['Active', 'Pressure control']
   ]);
   assert.doesNotMatch(html, /led-picture-frame|sketch-link|grip-note|From sketch/);
   const style = await load('assets/css/showcase.css');
@@ -178,4 +181,28 @@ test('large product headings stay inside the page and film, away from the consen
   const css = await load('assets/css/showcase.css');
   assert.doesNotMatch(css, /\.v1-home\s+h[23]\s*\{/);
   assert.equal(css.match(/\.v1-home :where\(main, \.film-dialog\) h2 \{/g)?.length, 2);
+});
+
+test('the five homepage scenes have compact, on-demand mobile encodes and a tap fallback', async () => {
+  const scenes = [...html.matchAll(/<video [^>]+data-mobile-src="([^"]+)"[^>]*>/g)];
+  assert.equal(scenes.length, 5);
+  for (const [tag, url] of scenes) {
+    const source = tag.match(/data-motion-src="([^"]+)"/)[1];
+    assert.equal(url, source.split('?')[0].replace('.mp4', '-mobile.mp4'));
+    assert.match(tag, /muted.*playsinline preload="none"/);
+    assert.doesNotMatch(tag, /\ssrc=/);
+    const phone = await stat(new URL('..' + url, import.meta.url));
+    const desktop = await stat(new URL('..' + source, import.meta.url));
+    assert.ok(phone.size > 0 && phone.size < desktop.size / 2);
+  }
+  assert.equal(html.match(/class="tap-play" hidden/g)?.length, 3);
+});
+
+test('selecting a drawing starts it during the tap even before its intersection update', async () => {
+  const {players:[first, second]} = setup();
+  first.video.seen(true);
+  second.video.getBoundingClientRect = () => ({top:10,bottom:300,height:290});
+  second.button.emit('click');
+  assert.equal(first.video.paused, true);
+  assert.equal(second.video.paused, false);
 });
