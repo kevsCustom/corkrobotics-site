@@ -12,6 +12,7 @@
     const connection = navigator.connection;
     let visible = false, active = true, manualPlay = false, manualPause = false;
     let blocked = false, failed = false, pending = false, generation = 0;
+    let retried = false;
     const constrained = () => connection?.saveData || ['slow-2g', '2g'].includes(connection?.effectiveType);
     // New drawing and placement scenes must be legible before the clock starts.
     // Their static posters show the completed action, including the readable specs.
@@ -54,6 +55,8 @@
       }).catch(() => {
         if (token !== generation) return;
         pending = false;
+        // A failed request has its own error event. Autoplay denials stay manual.
+        if (video.error) return;
         blocked = true;
         stage(false, true);
         manualPlay = false;
@@ -77,6 +80,22 @@
       sync();
     });
     video.addEventListener('error', () => {
+      // A failed initial request can be reported as NETWORK or SRC_NOT_SUPPORTED.
+      // Try once. Leaving the page, switching drawings or pausing cancels the timer.
+      if (!retried && [2, 4].includes(video.error?.code) && video.getAttribute('src')) {
+        retried = true;
+        stop();
+        video.removeAttribute('src');
+        video.load();
+        const token = generation;
+        pending = true;
+        window.setTimeout(() => {
+          if (token !== generation) return;
+          pending = false;
+          sync();
+        }, 600);
+        return;
+      }
       failed = true;
       stage(false, true);
       stop();
