@@ -140,7 +140,7 @@
     inTouch: {
       title: "Draw by feel",
       poster: "/assets/media/corkbot/pressure.webp",
-      original: "/assets/media/corkbot/in-touch.mp4",
+      original: "/assets/media/corkbot/in-touch.mp4?v=20261216-silent",
       originalLabel: "Open film",
       disclosure: "Cork V1 · Product animation · Illustrative timing and sensor graphics",
     },
