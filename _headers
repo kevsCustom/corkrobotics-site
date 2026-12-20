@@ -1,3 +1,7 @@
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=1800
+
 /assets/data/*
   Cache-Control: no-store
 

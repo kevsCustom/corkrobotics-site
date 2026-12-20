@@ -3,53 +3,32 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101315" />
-    <title>How Cork V1 Works | Cork Robotics</title>
-    <meta name="description" content="See how Cork V1’s phone AI retrieves saved artwork, scans and meshes surfaces, and prepares a pen plot for you to review and accept." />
+    <meta name="theme-color" content="#0b0e12" />
+    <title>How Cork V1 Scans Surfaces and Controls Pen Pressure</title>
+    <meta name="description" content="See how the Cork V1 drawing robot maps a surface, previews artwork on your phone and adjusts pen pressure as it draws. Follow a six-box simulation." />
     <link rel="canonical" href="https://corkrobotics.com/how-it-works" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Cork Robotics" />
-    <meta property="og:title" content="How Cork V1 Works | Cork Robotics" />
-    <meta property="og:description" content="See how Cork V1’s phone AI retrieves saved artwork, scans and meshes surfaces, and prepares a pen plot for you to review and accept." />
+    <meta property="og:title" content="How Cork V1 Scans Surfaces and Controls Pen Pressure" />
+    <meta property="og:description" content="See how the Cork V1 drawing robot maps a surface, previews artwork on your phone and adjusts pen pressure as it draws. Follow a six-box simulation." />
     <meta property="og:url" content="https://corkrobotics.com/how-it-works" />
     <meta property="og:image" content="https://corkrobotics.com/assets/img/corkbot/corkbot-social.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Cork V1 with its drawing arm extended over a black work mat" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="How Cork V1 Works | Cork Robotics" />
-    <meta name="twitter:description" content="See how Cork V1’s phone AI retrieves saved artwork, scans and meshes surfaces, and prepares a pen plot for you to review and accept." />
+    <meta name="twitter:title" content="How Cork V1 Scans Surfaces and Controls Pen Pressure" />
+    <meta name="twitter:description" content="See how the Cork V1 drawing robot maps a surface, previews artwork on your phone and adjusts pen pressure as it draws. Follow a six-box simulation." />
     <meta name="twitter:image" content="https://corkrobotics.com/assets/img/corkbot/corkbot-social.jpg" />
     <meta name="twitter:image:alt" content="Cork V1 with its drawing arm extended over a black work mat" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/assets/css/launch.css?v=20261018-seo-complete" />
-    <link rel="stylesheet" href="/assets/css/seo-content.css?v=20261018-seo-complete" />
-    <link rel="stylesheet" href="/assets/css/analytics.css?v=20261011" />
+    <link rel="stylesheet" href="/assets/css/seo-content.css?v=20261219-search" />
+    <link rel="stylesheet" href="/assets/css/analytics.css?v=20261216-phone" />
     <script src="/assets/js/analytics-config.js?v=20261011" defer></script>
-    <script src="/assets/js/analytics.js?v=20261105-projects" defer></script>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "@id": "https://corkrobotics.com/how-it-works#breadcrumb",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://corkrobotics.com/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "How it works",
-      "item": "https://corkrobotics.com/how-it-works"
-    }
-  ]
-}
-    </script>
+    <script src="/assets/js/analytics.js?v=20261219-search" defer></script>
     <link rel="stylesheet" href="/assets/css/design.css?v=20261024-icons" />
     <link rel="stylesheet" href="/assets/css/page-scenes.css?v=20261022" />
     <script src="/assets/js/design.js?v=20261024-cork-v1" defer></script>
@@ -57,6 +36,12 @@
     <script src="/assets/js/product.js?v=20261216-film" defer></script>
     <link rel="stylesheet" href="/assets/css/batch.css?v=20261216-motion" />
     <script src="/assets/js/gallery-motion.js?v=20261216-motion" defer></script>
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@graph":[
+        {"@type":"WebPage","@id":"https://corkrobotics.com/how-it-works#webpage","url":"https://corkrobotics.com/how-it-works","name":"How Cork V1 Scans Surfaces and Controls Pen Pressure","description":"See how the Cork V1 drawing robot maps a surface, previews artwork on your phone and adjusts pen pressure as it draws. Follow a six-box simulation.","inLanguage":"en","isPartOf":{"@id":"https://corkrobotics.com/#website"},"publisher":{"@id":"https://corkrobotics.com/#organization"},"about":{"@id":"https://corkrobotics.com/#corkbot"},"breadcrumb":{"@id":"https://corkrobotics.com/how-it-works#breadcrumb"}},
+        {"@type":"BreadcrumbList","@id":"https://corkrobotics.com/how-it-works#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://corkrobotics.com/"},{"@type":"ListItem","position":2,"name":"How it works","item":"https://corkrobotics.com/how-it-works"}]}
+      ]}
+    </script>
   </head>
   <body class="cinematic-page story-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -80,9 +65,9 @@
       <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">How it works</span></nav>
       <section class="guide-hero batch-hero" aria-labelledby="page-title">
         <div>
-          <p class="eyebrow">How it works</p>
-          <h1 id="page-title">One logo,<br />six boxes.</h1>
-          <p class="guide-intro">Choose a logo on your phone. Check its placement on each lid, then start the drawing.</p>
+          <p class="eyebrow">How Cork V1 works</p>
+          <h1 id="page-title">From scan<br />to ink.</h1>
+          <p class="guide-intro">Cork V1 scans the workspace, measures the height of each lid and shows you the layout on your phone. You approve the drawing before it starts.</p>
         </div>
         <figure class="batch-demo" data-motion-feature>
             <video id="reel-packaging" class="feeder-video" width="1152" height="864" muted playsinline preload="none"
@@ -99,22 +84,42 @@
             </figcaption>
           </figure>
       </section>
-      <section class="guide-section guide-workflow" aria-labelledby="workflow-title">
-        <div class="guide-section-heading"><p class="eyebrow">From file to ink</p><h2 id="workflow-title">How the pen finds each box.</h2></div>
+      <section class="guide-section guide-workflow" aria-labelledby="workflow-title" id="surface-mapping">
+        <div class="guide-section-heading"><p class="eyebrow">Surface mapping</p><h2 id="workflow-title">Where does the pen touch down?</h2></div>
         <ol class="workflow-steps">
-          <li><span aria-hidden="true">01</span><h3>Scan the lids</h3><p>The camera finds each box. The pen touches the surface in several places to measure its height.</p></li>
-          <li><span aria-hidden="true">02</span><h3>Check the layout</h3><p>The app places your saved logo on all six lids. You check the size and position before the pen moves.</p></li>
-          <li><span aria-hidden="true">03</span><h3>Draw the batch</h3><p>Cork V1 adjusts pen pressure as it draws and lifts the pen between boxes. Encoders track the motors so the arms can correct their position.</p></li>
+          <li><span aria-hidden="true">01</span><h3>Find the edges</h3><p>The camera locates the lids. The pen touches each surface at several points to build a map of its height.</p></li>
+          <li><span aria-hidden="true">02</span><h3>Check placement</h3><p>The app places your saved artwork on each lid. Check orientation, size and margins on your phone. Drawing waits for your approval.</p></li>
+          <li><span aria-hidden="true">03</span><h3>Draw the logo</h3><p>The arm follows the lines of the design, lifting the pen to move between lids. The animation compresses the time it takes to draw.</p></li>
         </ol>
       </section>
+      <section class="guide-section" aria-labelledby="active-pressure-control-title" id="active-pressure-control">
+        <div><p class="eyebrow">Active pressure control</p><h2 id="active-pressure-control-title">Keeping the pen in contact.</h2></div>
+        <div class="guide-prose">
+          <p>The height map tells Cork V1 where it expects the surface to be. A sensor in the pen tool measures contact as the tip moves. The robot uses that feedback to adjust the pressure during each stroke.</p>
+          <p>Ink still behaves differently on a coated lid and on bare cardboard. Try a <a href="/uses/business-customization#sample">sample on the actual packaging</a> before drawing a batch.</p>
+        </div>
+      </section>
+      <section class="guide-section" aria-labelledby="closed-loop-motion-title" id="closed-loop-motion">
+        <div><p class="eyebrow">Closed-loop motion</p><h2 id="closed-loop-motion-title">Following the line.</h2></div>
+        <div class="guide-prose">
+          <p>Encoders measure the positions of the motors. Cork V1 compares those readings with the planned motion and corrects the movement of the arms.</p>
+          <p>The encoders track the motors, so a card that moves after the scan can still end up with a misplaced mark. Leave the work in place or scan it again.</p>
+        </div>
+      </section>
       <section class="guide-section guide-faq" aria-labelledby="questions-title">
-        <div><p class="eyebrow">Your questions</p><h2 id="questions-title">Before your first project.</h2></div>
+        <div><p class="eyebrow">Your questions</p><h2 id="questions-title">Before you draw.</h2></div>
         <div class="faq-list">
-          <details><summary>How do I set up the workspace? <span aria-hidden="true">+</span></summary><p>Unfold the arm on a stable table. Use the built-in battery or plug in. Try one item first and leave it in place after scanning.</p></details>
-          <details><summary>Does AI start the drawing by itself? <span aria-hidden="true">+</span></summary><p>No. The app waits for you to approve the layout.</p></details><details><summary>Does it work with every phone, file or material? <span aria-hidden="true">+</span></summary><p>We’ll publish phone requirements, file formats, and tested materials before launch.</p></details><details><summary>Are other tools included? <span aria-hidden="true">+</span></summary><p>The current design uses a pen. We’ll announce the final package before launch.</p></details></div>
+          <details><summary>Do I need tape or clamps? <span aria-hidden="true">+</span></summary><p>For a loose card, start with a stable table and lay the card flat. See the <a href="/portable-pen-plotter#workspace">portable setup guide</a>.</p></details>
+          <details><summary>Can AI start a drawing on its own? <span aria-hidden="true">+</span></summary><p>No. The app can prepare your saved artwork and its placement. You decide when to start the drawing.</p></details>
+          <details><summary>Which phones, file formats and materials work? <span aria-hidden="true">+</span></summary><p>We’ll publish the supported phones, file types and tested materials before launch. The current configuration uses a pen. See the <a href="/gallery">module concepts</a> for what’s in development.</p></details>
+        </div>
       </section>
       <section class="guide-cta" aria-labelledby="updates-title"><div><p class="eyebrow">Follow the development</p><h2 id="updates-title">Get the launch details.</h2><p>We’re planning to launch in early 2027 on Kickstarter. The final package and pricing will be shared before the campaign opens.</p></div><div><a class="button" href="/launch#signup">Join the free launch list <span aria-hidden="true"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span></a><p>Enter your email, then confirm it using the link we send. No purchase required.</p></div></section>
-      <nav class="guide-related" aria-label="Explore Cork V1"><span>Keep exploring</span><a href="/uses/business-customization">Small-business customization <span aria-hidden="true"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span></a><a href="/uses/art-and-making">Art and making <span aria-hidden="true"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span></a><a href="/uses/robotics-learning">Robotics learning <span aria-hidden="true"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span></a></nav>
+      <nav class="guide-related" aria-label="Explore Cork V1"><span>Keep exploring</span>
+        <a href="/uses/business-customization">Test a box lid <span aria-hidden="true"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span></a>
+        <a href="/uses/art-and-making">Pen plotter art <span aria-hidden="true"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span></a>
+        <a href="/uses/robotics-learning">Robotics exercise <span aria-hidden="true"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span></a>
+      </nav>
     </main>
     <footer class="launch-footer"><div class="shell footer-row"><span>© 2026 Cork Robotics</span><nav aria-label="Footer navigation"><a href="/">Cork V1</a><a href="/how-it-works">How it works</a><a href="/#uses">Ways to use Cork V1</a><a href="/gallery">Gallery</a><a href="/projects">Projects</a><a href="/downloads">Downloads</a><a href="/launch#signup">Free launch updates</a><a href="/launch-privacy">Privacy notice</a><a href="mailto:hello@corkrobotics.com">Contact</a><a href="https://www.youtube.com/@CorkRobotics">YouTube</a><a href="https://www.instagram.com/corkrobotics/">Instagram</a><a href="https://www.reddit.com/user/CorkRobotics/">Reddit</a></nav></div></footer>
   </body>

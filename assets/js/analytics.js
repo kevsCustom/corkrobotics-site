@@ -13,7 +13,7 @@
   const configured = /^G-[A-Z0-9]+$/.test(measurementId);
   const campaignKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content'];
   const pageTitles = {
-    '/': 'Cork V1 — A modular robot by Cork Robotics',
+    '/': 'Cork V1 Portable Pen Plotter and Drawing Robot | Cork Robotics',
     '/404': 'Page not found — Cork Robotics',
     '/downloads': 'Software & downloads — Cork Robotics',
     '/projects': 'Projects — Cork Robotics',
@@ -23,16 +23,17 @@
     '/projects/led-picture-frame': 'LED picture frame — Cork Robotics',
     '/projects/hanging-lamp': 'Hanging lamp — Cork Robotics',
     '/projects/key-holder': 'Key holder — Cork Robotics',
-    '/gallery': 'Concept gallery — Cork Robotics',
-    '/launch': 'Cork V1 launch updates — Cork Robotics',
+    '/gallery': 'Cork V1 Modular Robotics Concepts | Cork Robotics',
+    '/launch': 'Cork V1 Kickstarter Launch Updates | Cork Robotics',
     '/launch-privacy': 'Website and launch email privacy — Cork Robotics',
     '/thank-you': 'Follow the Cork V1 build — Cork Robotics',
     '/reservation-terms': 'Cork V1 launch list — Cork Robotics',
     '/support': 'Cork Robotics apparel — Cork Robotics',
-    '/how-it-works': 'How Cork V1 Works | Cork Robotics',
-    '/uses/business-customization': 'Cork V1 for Small Business Customization | Cork Robotics',
-    '/uses/art-and-making': 'Cork V1 for Artists and Makers | Cork Robotics',
-    '/uses/robotics-learning': 'Explore Robotics with Cork V1 | Cork Robotics',
+    '/portable-pen-plotter': 'Portable Pen Plotter Setup for Events and Studios | Cork V1',
+    '/how-it-works': 'How Cork V1 Scans Surfaces and Controls Pen Pressure',
+    '/uses/business-customization': 'Drawing Logos on Small Batches of Boxes | Cork Robotics',
+    '/uses/art-and-making': 'Pen Plotter Art and a Free SVG Line Test | Cork Robotics',
+    '/uses/robotics-learning': 'Teaching Robotics with a Pen Plotter | Cork V1',
   };
   let started = false;
   let scriptReady = false;

@@ -19,6 +19,7 @@ test('public build preserves legacy and launch assets while excluding backend, s
   const root = await fixture({
     'launch.html': 'launch', 'launch-privacy.html': 'privacy', 'thank-you.html': 'thanks', 'reservation-terms.html': 'terms', 'support.html': 'support preview',
     'projects.html': 'projects', 'projects/camera-stand.html': 'camera stand', 'projects/private-draft.html': 'draft',
+    'portable-pen-plotter.html': 'setup', 'llms.txt': '# Cork Robotics',
     'how-it-works.html': 'workflow', 'uses/business-customization.html': 'business uses', 'uses/art-and-making.html': 'artist uses', 'uses/robotics-learning.html': 'learning uses',
     '_headers': 'headers', '_redirects': 'redirects', 'robots.txt': 'User-agent: *\nAllow: /\nSitemap: https://corkrobotics.com/sitemap.xml\n', 'sitemap.xml': '<?xml version="1.0"?><urlset />',
     'assets/css/product.css': 'css', 'assets/media/film.mp4': 'movie', 'js/main.js': 'js',
@@ -30,7 +31,7 @@ test('public build preserves legacy and launch assets while excluding backend, s
   });
   try {
     const output = await buildLaunchPages(root);
-    for (const path of ['launch.html', 'launch-privacy.html', 'thank-you.html', 'reservation-terms.html', 'support.html', 'projects.html', 'projects/camera-stand.html', 'how-it-works.html', 'uses/business-customization.html', 'uses/art-and-making.html', 'uses/robotics-learning.html', '_routes.json', '_headers', '_redirects', 'robots.txt', 'sitemap.xml', 'assets/css/product.css', 'assets/media/film.mp4', 'js/main.js', 'updates/firmware/latest.json', 'releases/firmware/image.bin', 'm14.bin', 'lightcontrol/index.html', 'lightcontrol/firmware/manifest.json', 'lightcontrol/firmware/lightControl-1.0.0.bin']) {
+    for (const path of ['launch.html', 'launch-privacy.html', 'thank-you.html', 'reservation-terms.html', 'support.html', 'projects.html', 'projects/camera-stand.html', 'portable-pen-plotter.html', 'llms.txt', 'how-it-works.html', 'uses/business-customization.html', 'uses/art-and-making.html', 'uses/robotics-learning.html', '_routes.json', '_headers', '_redirects', 'robots.txt', 'sitemap.xml', 'assets/css/product.css', 'assets/media/film.mp4', 'js/main.js', 'updates/firmware/latest.json', 'releases/firmware/image.bin', 'm14.bin', 'lightcontrol/index.html', 'lightcontrol/firmware/manifest.json', 'lightcontrol/firmware/lightControl-1.0.0.bin']) {
       assert.deepEqual(await readFile(resolve(output.directory, path)), await readFile(resolve(root, path)));
     }
     for (const path of ['marketapp/downloads/latest.json', 'marketapp/downloads/MarketApp.zip', 'functions/api/launch/subscribe.js', 'docs/setup.md', 'tools/tests.mjs', '.dev.vars', 'assets/.env', 'assets/node_modules/private.js', 'assets/build/compiler.bin', 'package.json', 'uses/private-preview.html', 'projects/private-draft.html']) {

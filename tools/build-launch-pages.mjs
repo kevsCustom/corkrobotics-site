@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 export const PUBLIC_FILES = [
   'index.html', '404.html', 'downloads.html', 'gallery.html', 'projects.html', 'projects/camera-stand.html', 'projects/lighter-sleeve.html', 'projects/coral-pen-holder.html', 'projects/led-picture-frame.html', 'projects/hanging-lamp.html', 'projects/key-holder.html',
   'launch.html', 'launch-privacy.html', 'thank-you.html', 'reservation-terms.html', 'support.html',
-  'how-it-works.html', 'uses/business-customization.html', 'uses/art-and-making.html', 'uses/robotics-learning.html',
-  '_headers', '_redirects', '_routes.json', 'robots.txt', 'sitemap.xml',
+  'portable-pen-plotter.html', 'how-it-works.html', 'uses/business-customization.html', 'uses/art-and-making.html', 'uses/robotics-learning.html',
+  '_headers', '_redirects', '_routes.json', 'robots.txt', 'sitemap.xml', 'llms.txt',
   'favicon.ico', 'favicon.svg', 'favicon-16x16.png', 'favicon-32x32.png', 'favicon-48x48.png',
   'apple-touch-icon.png', 'm14.bin',
 ];
