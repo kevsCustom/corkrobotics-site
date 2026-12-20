@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80mm" height="50mm" viewBox="0 0 80 50" fill="none" stroke="#142c43" stroke-width="0.24" stroke-linecap="round" stroke-linejoin="round">
+  <title>Cork Robotics pen plotter line test</title>
+  <desc>Four crosses span 70 by 40 mm. Compare vertical lines spaced 2, 1 and 0.5 mm apart. A wave and concentric circles test curves.</desc>
+  <path id="corners" d="M3 5H7 M5 3V7 M73 5H77 M75 3V7 M3 45H7 M5 43V47 M73 45H77 M75 43V47"/>
+  <path id="pitch-2" d="M9 11V26 M11 11V26 M13 11V26 M15 11V26 M17 11V26 M19 11V26"/>
+  <path id="pitch-1" d="M23 11V26 M24 11V26 M25 11V26 M26 11V26 M27 11V26 M28 11V26 M29 11V26 M30 11V26 M31 11V26 M32 11V26 M33 11V26"/>
+  <path id="pitch-half" d="M37 11V26 M37.5 11V26 M38 11V26 M38.5 11V26 M39 11V26 M39.5 11V26 M40 11V26 M40.5 11V26 M41 11V26 M41.5 11V26 M42 11V26 M42.5 11V26 M43 11V26 M43.5 11V26 M44 11V26 M44.5 11V26 M45 11V26 M45.5 11V26 M46 11V26 M46.5 11V26 M47 11V26"/>
+  <path id="wave" d="M9 35 C12 26 16 26 19 35 S26 44 29 35 S36 26 39 35 S46 44 49 35"/>
+  <circle cx="62" cy="24" r="10"/>
+  <circle cx="62" cy="24" r="8"/>
+  <circle cx="62" cy="24" r="6"/>
+  <circle cx="62" cy="24" r="4"/>
+  <circle cx="62" cy="24" r="2"/>
+</svg>

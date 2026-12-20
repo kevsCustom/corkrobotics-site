@@ -287,9 +287,9 @@ test('unknown paths and dynamic titles cannot disclose emails or secret path com
 
 test('public aliases map to fixed titles and retired product routes map to 404', () => {
   for (const [path, canonical, title] of [
-    ['/index.html', '/', 'Cork V1 — A modular robot by Cork Robotics'],
+    ['/index.html', '/', 'Cork V1 Portable Pen Plotter and Drawing Robot | Cork Robotics'],
     ['/downloads.html', '/downloads', 'Software & downloads — Cork Robotics'],
-    ['/gallery/', '/gallery', 'Concept gallery — Cork Robotics'],
+    ['/gallery/', '/gallery', 'Cork V1 Modular Robotics Concepts | Cork Robotics'],
     ['/reservation-terms.html', '/reservation-terms', 'Cork V1 launch list — Cork Robotics'],
     ['/support.html', '/support', 'Cork Robotics apparel — Cork Robotics'],
     ['/marketapp/downloads/index.html', '/404', 'Page not found — Cork Robotics'],
@@ -305,7 +305,7 @@ test('public aliases map to fixed titles and retired product routes map to 404',
 });
 
 test('new public workflow and audience routes preserve fixed titles while dropping private URL values', async () => {
-  for (const path of ['/how-it-works', '/uses/business-customization', '/uses/art-and-making', '/uses/robotics-learning']) {
+  for (const path of ['/portable-pen-plotter', '/gallery', '/launch', '/how-it-works', '/uses/business-customization', '/uses/art-and-making', '/uses/robotics-learning']) {
     const html = await readFile(new URL(`..${path}.html`, import.meta.url), 'utf8');
     const fixedTitle = html.match(/<title>([^<]+)<\/title>/)?.[1];
     assert.ok(fixedTitle);
@@ -359,11 +359,11 @@ test('Cork Robotics pages include shared analytics in order, and the public buil
   for (const directory of PUBLIC_DIRECTORIES) {
     try { await walk(directory); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   }
-  assert.equal(pages.length, 23);
+  assert.equal(pages.length, 24);
   for (const path of pages.filter((path) => !path.startsWith('lightcontrol/'))) {
     const html = await readFile(resolve(site, path), 'utf8');
     assert.equal((html.match(/\/assets\/js\/analytics\.js\?/g) || []).length, 1, path);
-    assert.match(html, /analytics\.js\?v=(?:202611(?:05|15|16)-projects|20261216-phone)" defer/, path);
+    assert.match(html, /analytics\.js\?v=(?:202611(?:05|15|16)-projects|20261216-phone|20261219-search)" defer/, path);
     assert.match(html, /analytics-config\.js\?v=20261011" defer/);
     assert.ok(html.indexOf('analytics-config.js') < html.indexOf('analytics.js'), path);
     assert.match(html, /\/assets\/css\/analytics\.css\?v=(?:20261011|20261216-phone)/);

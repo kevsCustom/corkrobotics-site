@@ -1,0 +1,22 @@
+# Cork Robotics
+
+> Cork Robotics is developing Cork V1, a folding, battery-powered pen plotter and drawing robot. The current configuration uses a pen. The Kickstarter campaign is planned for early 2027. The final package and price have not been announced.
+
+## Cork V1
+
+- [Product overview, power options and prototype photos](https://corkrobotics.com/)
+- [Portable pen plotter setup for events and studios](https://corkrobotics.com/portable-pen-plotter)
+- [Surface scanning, phone approval, closed-loop motion and active pressure control](https://corkrobotics.com/how-it-works)
+- [Launch status and free email updates](https://corkrobotics.com/launch)
+- [Module concepts in development, including a gripper and paper feeder](https://corkrobotics.com/gallery)
+
+## Applications
+
+- [Pen and cardboard checks with a simulated six-box example](https://corkrobotics.com/uses/business-customization)
+- [Pen plotter art with a downloadable SVG line test](https://corkrobotics.com/uses/art-and-making)
+- [Robotics exercise on scale, placement and repeatability](https://corkrobotics.com/uses/robotics-learning)
+
+## Optional
+
+- [Cork Robotics software and firmware downloads](https://corkrobotics.com/downloads)
+- [Maker projects, guides and design files](https://corkrobotics.com/projects)

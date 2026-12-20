@@ -7,7 +7,7 @@ import { PUBLIC_FILES, PUBLIC_DIRECTORIES } from './build-launch-pages.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const origin = 'https://corkrobotics.com';
-const contentPaths = ['/how-it-works', '/uses/business-customization', '/uses/art-and-making', '/uses/robotics-learning'];
+const contentPaths = ['/portable-pen-plotter', '/how-it-works', '/uses/business-customization', '/uses/art-and-making', '/uses/robotics-learning'];
 const read = (file) => readFile(resolve(root, file), 'utf8');
 const head = (html) => html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] || '';
 const attributes = (tag) => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(["'])(.*?)\2/gs)].map((match) => [match[1].toLowerCase(), match[3]]));
@@ -201,4 +201,79 @@ test('site structured data parses and agrees with page identity, public logo and
     }
     if (contentPaths.includes(path)) assert.equal(breadcrumbCount, 1, `${path} must describe its visible breadcrumb trail exactly once`);
   }
+});
+
+test('the public text guide sends readers only to canonical, indexable pages', async () => {
+  const textGuide = await read('llms.txt');
+  const publicUrls = new Set((await sitemapUrls()).map(url => url.href));
+  const links = [...textGuide.matchAll(/^- \[([^\]]+)\]\(([^)]+)\)$/gm)].map(m => m[2]);
+  assert.match(textGuide, /^# Cork Robotics\n\n> .*Cork V1/);
+  assert.equal(links.length, new Set(links).size);
+  for (const link of links) {
+    assert.ok(publicUrls.has(link), link);
+    await publishedTarget(new URL(link).pathname);
+  }
+  for (const path of ['/', '/gallery', '/launch', ...contentPaths]) {
+    assert.ok(links.includes(origin + path), path);
+  }
+  assert.ok(PUBLIC_FILES.includes('llms.txt'));
+  assert.match(await read('_headers'), /^\/llms\.txt\n  Content-Type: text\/plain; charset=utf-8/m);
+  assert.match(await read('index.html'), /rel="describedby" type="text\/plain" href="\/llms\.txt"/);
+  assert.doesNotMatch(textGuide, /pages\.dev|@|utm_|\/api\/|\/thank-you|guaranteed|Jan(?:uary)? \d/i);
+});
+
+test('the search and sharing summaries match the visible topic, site and prelaunch status', async () => {
+  const headings = new Set();
+  for (const path of ['/', '/gallery', '/launch', ...contentPaths]) {
+    const html = await read(fileFor(new URL(path, origin)));
+    const graph = JSON.parse(head(html).match(/<script type="application\/ld\+json">([^]*?)<\/script>/)[1])['@graph'];
+    const page = graph.find(node => node['@type'] === 'WebPage');
+    assert.equal(page.url, origin + path);
+    assert.equal(page.name, head(html).match(/<title>([^<]+)<\/title>/)[1]);
+    assert.equal(page.isPartOf['@id'], origin + '/#website');
+    assert.equal(page.publisher['@id'], origin + '/#organization');
+    assert.equal((page.about || page.mainEntity)['@id'], origin + '/#corkbot');
+    assert.deepEqual(meta(html, 'description'), [page.description]);
+    for (const prefix of ['og:', 'twitter:']) {
+      assert.deepEqual(meta(html, prefix + 'title'), [page.name]);
+      assert.deepEqual(meta(html, prefix + 'description'), [page.description]);
+    }
+    assert.doesNotMatch(JSON.stringify(graph), /"Offer"|"AggregateRating"|"Review"|"InStock"/);
+    const primary = html.match(/<h1\b[^>]*>([^]*?)<\/h1>/)[1].replace(/<[^>]+>/g,' ').trim();
+    assert.ok(!headings.has(primary), primary);
+    headings.add(primary);
+    if (contentPaths.includes(path)) {
+      assert.equal(page.breadcrumb['@id'], origin + path + '#breadcrumb');
+      assert.ok(html.includes('href="/launch#signup"'));
+    }
+  }
+  const setup = await read('portable-pen-plotter.html');
+  assert.match(setup, /corkbot-folded-dark-1536\.webp/);
+  assert.match(setup, /in development/);
+  for (const file of ['how-it-works.html', 'uses/business-customization.html']) {
+    assert.match(await read(file), /Simulated drawing · Time compressed/);
+  }
+  assert.match(await read('how-it-works.html'), /id="active-pressure-control"/);
+  assert.match(await read('how-it-works.html'), /id="closed-loop-motion"/);
+});
+
+test('the SVG line test is self-contained and matches the exercise dimensions', async () => {
+  const path = '/assets/reference/pen-plotter-line-test.svg';
+  const svg = await read(await publishedTarget(path));
+  assert.match(svg, /width="80mm" height="50mm" viewBox="0 0 80 50"/);
+  assert.doesNotMatch(svg, /<script|<image|<foreignObject|<text|href=|url\(|\son\w+=/i);
+  const marks = [...svg.matchAll(/M(\d+) (\d+)H(\d+) M(\d+) (\d+)V(\d+)/g)];
+  assert.deepEqual(marks.map(([,left,y,right,x,top,bottom]) => {
+    assert.equal((Number(left)+Number(right))/2, Number(x));
+    assert.equal((Number(top)+Number(bottom))/2, Number(y));
+    return [Number(x),Number(y)];
+  }), [[5,5],[75,5],[5,45],[75,45]]);
+  for (const [id, spacing] of [['pitch-2',2],['pitch-1',1],['pitch-half',0.5]]) {
+    const group = tags(svg,'path').find(item => item.id === id);
+    const xs = [...group.d.matchAll(/M([\d.]+) 11V26/g)].map(m => Number(m[1]));
+    assert.equal(xs.length,10/spacing+1);
+    assert.ok(xs.slice(1).every((x,i) => x-xs[i] === spacing));
+  }
+  assert.ok((await read('uses/art-and-making.html')).includes('href="' + path + '" download='));
+  assert.match(await read('uses/robotics-learning.html'), /70 mm apart horizontally and 40 mm apart vertically/);
 });

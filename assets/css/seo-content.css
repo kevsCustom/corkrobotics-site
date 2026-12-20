@@ -50,3 +50,11 @@
 @media(max-width:1000px){.guide-header nav{gap:20px}.guide-hero{gap:30px}.guide-hero h1{font-size:clamp(42px,5.5vw,60px)}.guide-section{gap:40px}.guide-cta{padding:28px;gap:32px}.guide-cta .button{white-space:normal}.guide-related{gap:14px 24px}.guide-related>span{flex-basis:100%}}
 @media(max-width:760px){.guide-header{height:auto;min-height:80px;flex-wrap:wrap;gap:4px 18px;padding-block:14px}.guide-header nav{gap:24px;flex-wrap:wrap}.guide-header nav a{font-size:13px;min-height:44px}.guide-breadcrumb{padding-block:20px;font-size:11px;gap:7px}.guide-hero{grid-template-columns:1fr;gap:30px;padding-block:12px 44px}.guide-hero h1{font-size:clamp(44px,10vw,66px);max-width:14ch}.guide-intro{font-size:16px;margin-top:22px;max-width:52ch}.guide-photo figcaption{font-size:10px}.guide-section{grid-template-columns:1fr;gap:26px;padding-block:44px}.guide-section h2{max-width:21ch}.guide-prose p,.guide-checklist{font-size:15px}.workflow-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.workflow-steps h3{font-size:23px}.workflow-steps p{font-size:15px}.guide-request{padding:19px 20px;margin-block:26px}.guide-faq .faq-list summary{font-size:14px}.guide-cta{grid-template-columns:1fr;gap:26px;padding:26px 23px}.guide-cta p:not(.eyebrow){font-size:15px}.guide-related{display:grid;grid-template-columns:1fr;gap:0}.guide-related>span{margin-bottom:10px}.guide-related a{justify-content:space-between;border-bottom:1px solid var(--line);padding-block:12px}}
 @media(max-width:390px){.guide-header nav{gap:18px}.guide-header nav a{font-size:12px;gap:8px}.workflow-steps{grid-template-columns:1fr}.workflow-steps li{padding-block:20px}.workflow-steps h3{margin-top:8px}.workflow-steps p{max-width:44ch}.guide-cta .button{font-size:13px;padding-inline:14px}}
+
+/* Keep the sample at its natural ratio. Its SVG uses physical units for downloads. */
+.ink-sample { max-width: 28rem; margin: 24px 0 0 }
+.ink-sample img { width: 100%; height: auto; background: #f4f9ff; border-radius: 12px }
+.ink-sample figcaption { padding-top: 10px; font-size: 13px; color: var(--muted) }
+.guide-prose a.sample-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent) }
+.guide-prose .ink-sample + p + p { margin-top: 8px }
+.guide-prose :first-child:is(ol, ul) { margin-top: 0 }
