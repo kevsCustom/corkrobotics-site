@@ -228,3 +228,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .cinematic-page .footer-row nav { gap: 0 18px }
   .project-grid h2 { margin-top: 18px }
 }
+
+/* Keep the six main destinations clear of the wordmark and launch button. */
+@media (min-width: 1051px) and (max-width: 1220px) {
+  .masthead .site-nav { gap: 1.7vw }
+  .masthead .header-row { column-gap: 12px }
+  .masthead .top-action { padding-inline: 15px; gap: 10px }
+}
+.design-invite {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 10px 24px; margin-top: clamp(32px,4vw,68px); padding-top: 30px;
+  border-top: 1px solid var(--line); text-decoration: none;
+  font-size: clamp(22px,2.1vw,34px); letter-spacing: -.035em;
+}
+.design-invite span:last-child, .projects-intro .design-link {
+  display: inline-flex; align-items: center; gap: 12px; color: var(--accent);
+  min-height: 44px; font-weight: 600; font-size: 16px; letter-spacing: -.01em; text-decoration: none;
+}
+.design-invite:hover span:last-child, .projects-intro .design-link:hover { text-decoration: underline }
+.projects-intro .design-link { margin-top: 8px }

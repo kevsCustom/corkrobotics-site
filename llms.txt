@@ -10,6 +10,10 @@
 - [Launch status and free email updates](https://corkrobotics.com/launch)
 - [Module concepts in development, including a gripper and paper feeder](https://corkrobotics.com/gallery)
 
+## Custom design
+
+- [Custom machines and test fixtures](https://corkrobotics.com/engineering) — Send a design inquiry to Kevin in Huntington Beach, California for a mechanism, build files or a working prototype.
+
 ## Applications
 
 - [Pen and cardboard checks with a simulated six-box example](https://corkrobotics.com/uses/business-customization)
