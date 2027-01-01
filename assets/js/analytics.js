@@ -16,6 +16,7 @@
     '/': 'Cork V1 Portable Pen Plotter and Drawing Robot | Cork Robotics',
     '/404': 'Page not found — Cork Robotics',
     '/downloads': 'Software & downloads — Cork Robotics',
+    '/engineering': 'Custom Machine Design and Test Fixtures | Cork Robotics',
     '/projects': 'Projects — Cork Robotics',
     '/projects/camera-stand': 'Camera stand — Cork Robotics',
     '/projects/lighter-sleeve': 'Lighter sleeve — Cork Robotics',
